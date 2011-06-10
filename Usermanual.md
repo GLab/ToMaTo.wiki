@@ -13,8 +13,10 @@ integrated into the topology editor
 * Explanations of key features:
   * [[LinkEmulation]]
   * [[PacketCapturing]]
+  * [[ConsoleAccess]]
 * Walkthroughs
   * [[UserTutorial]]: A simple guide that explains hot to setup a new topology
+* [[UserFAQ]]
 * Evaluation
   * [[SpeedTest]]
   * [[EmulationTest]]
