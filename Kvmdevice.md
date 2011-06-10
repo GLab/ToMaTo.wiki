@@ -44,7 +44,7 @@ The following rules apply for KVM templates:
  * Templates should configure interfaces automatically using dhcpd
  * Uninstall unneeded packages and disable unneeded services
 
-see KvmTemplateInstructions for detailed instructions
+see [[KvmTemplateInstructions]] for detailed instructions
 
 ### debian-5.0_glab_x86
  * Template basis: debian 5 "lenny" x86
