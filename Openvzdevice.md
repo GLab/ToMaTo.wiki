@@ -46,7 +46,7 @@ The following rules apply for all OpenVZ templates:
  * Templates must allow to set passwords using `passwd` and to configure networking using `ifconfig`, `route` or one of `dhclient3` and `dhcpcd`
  * Uninstall unneeded packages and disable unneeded services
 
-see OpenVzTemplateInstructions for detailed instructions
+see [[OpenVzTemplateInstructions]] for detailed instructions
 
 ### debian-5.0_glab_x86
  * Template basis: debian 5 "lenny" x86
