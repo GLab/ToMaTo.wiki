@@ -3,8 +3,8 @@
 * Basic Information
   * [[TopologyTerminology]]
   * Available [[DeviceTypes]]
-    * [[KvmDevice]]
-    * [[OpenVzDevice]]
+      * [[KvmDevice]]
+      * [[OpenVzDevice]]
   * Available [[ConnectorTypes]]
 * The [[GraphicalEditor]]
   * [[BuildUi]]: Help page for the graphical topology editor 
