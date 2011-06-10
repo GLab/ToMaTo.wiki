@@ -6,7 +6,7 @@ Most things that are possible on physical computers is also possible on KVM. Mos
 Known limitations include:
 
  * Virtualization solutions might not work. Since the virtual machine itself is virtualized it does not expose the AMD-V/VT-x processor features to the guest operating system.
- * The hardware clock runs on GMT time zone. This will be a problem with Microsoft operating systems since they assume the hardware clock to be local time. A simple workaround is to set the time zone to GMT in Windows.
+ * The hardware clock runs on GMT time zone. This will be a problem with Microsoft operating systems since they assume the hardware clock to be local time.
  * Timer precision will not be as high as on real hardware since the virtual machine's process is scheduled by the host system.
 
 ## Virtual Hardware
