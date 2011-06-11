@@ -22,6 +22,5 @@ The administrator manual covers topics of major interest for ToMaTo administrato
 The developer manual covers topics of major interest for ToMaTo developers.
 
  * [[APIDocumentation]]
- * [[TestEnvironment]]: How to set up a local test environment
- * [[DevelopmentCycle]]: How the development cycle looks like
- * [[license]]: License information
+ * How to set up a local [[TestEnvironment]]
+ * [[License]] information
