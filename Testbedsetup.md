@@ -58,3 +58,9 @@ External networks allow topologies to communicate with the outside world. The mo
 As devices are configured to obtain IP addresses by DHCP, the external networks should feature a DHCP server that offers a set of dynamic IP addresses. 
 
 External networks can be added to ToMaTo by administrators via the web-frontend.
+
+
+## Adapt ToMaTo to your needs
+
+If you want to customize ToMaTo there are multiple ways to to so. Although ToMaTo does not have a plugin system, the config file can contain python code that can be used to manipulate ToMaTo arbitrarily.
+Feel free to fork the ToMaTo code on github. If you keep your modifications generic and optional they can be integrated into the main ToMaTo code and so everyone can use your extensions and you can easily integrate upstream changes.
