@@ -25,6 +25,8 @@ Technically these two parts can be on different hosts but there is no reason for
 
 For small installations the backend and web-frontend can be run in a virtual machine (as we do in the German-Lab testbed) while for bigger installations a powerful computer might be needed. It is also possible and perfectly ok to run the backend and web-frontend inside a virtual machine on one of the Proxmox hosts used for ToMaTo.
 
+The choice of a database to store the data of the backend is important for its performance. For testing purposes the built-in SQLite database can be used but for actual setups a real relational database like PostgeSQL should be used. The [[DatabaseChoices]] page explains this in more detail.
+
 The [[ToMaToInstallation]] page explains how to install ToMaTo in a debian-based (also ubuntu) system.
 
 
