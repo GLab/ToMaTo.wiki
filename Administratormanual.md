@@ -4,4 +4,4 @@
  * [[HostSetup]] instructions
  * [[ToMaToInstallation]] instructions
  * [[AuthenticationPlugins]]
- * [[DatabaseChoices]]
+ * [[Databases]]
