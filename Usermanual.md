@@ -7,7 +7,6 @@
       * [[OpenVzDevice]]
   * Available [[ConnectorTypes]]
 * The [[GraphicalEditor]]
-  * [[BuildUi]]: Help page for the graphical topology editor 
   * [[Wizard]]: A simple guide that explains how to quickly create large topologies using the wizard 
 integrated into the topology editor
 * Walkthroughs
