@@ -26,7 +26,7 @@ Those icons are licensed under the Creative Commons Attribution 2.5 License.
 # Obtaining the code
 All the code can be obtained via git from
 
-`http://fileserver.german-lab.de/git/glabnetman`
+`git://github.com/dswd/ToMaTo.git`
 
 # License Texts
 
