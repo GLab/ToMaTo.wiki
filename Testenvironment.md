@@ -8,9 +8,9 @@ For a local test environment the following packages need to be installed:
 
 The first thing for a test environment is the source code which can be obtained by
 
-`git clone http://fileserver.german-lab.de/git/glabnetman`
+`git clone git://github.com/dswd/ToMaTo.git`
 
-Second a config file in `/etc/glabnetman.conf` or `~/.glabnetman.conf` must be created using the values described in [source:/backend/glabnetman/config.py]. It is important to set `dry_run=True` so that host commands succeed without being executed.
+Second a config file in `/etc/tomato/backend.conf` or `~/.tomato/backend.conf` must be created using the values described in [[BackendConfig]].
 
 The backend server can then be run in `backend` with 
 
