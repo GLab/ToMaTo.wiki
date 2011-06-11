@@ -18,7 +18,7 @@ The administrator manual covers topics of major interest for ToMaTo administrato
  * [[HostSetup]] instructions
  * [[ToMaToInstallation]] instructions
 
-## [[Developer Manual]]
+## [[DeveloperManual]]
 The developer manual covers topics of major interest for ToMaTo developers.
 
  * [[APIDocumentation]]
