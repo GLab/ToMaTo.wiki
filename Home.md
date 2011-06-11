@@ -14,8 +14,9 @@ The user manual covers topics of major interest for ToMaTo users.
 ## [[AdministratorManual]]
 The administrator manual covers topics of major interest for ToMaTo administrators.
 
- * [[HostSetup]]: Host setup instructions
- * [[ToMaToInstallation]]: ToMaTo Installation instructions
+ * [[TestbedSetup]] explains how to run your own ToMaTo testbed
+ * [[HostSetup]] instructions
+ * [[ToMaToInstallation]] instructions
 
 ## [[Developer Manual]]
 The developer manual covers topics of major interest for ToMaTo developers.
