@@ -55,4 +55,4 @@
 9. Create compressed image
  * On host:
 
-        qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 debian-5.0-glab_x86.qcow2
+            qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 debian-5.0-glab_x86.qcow2
