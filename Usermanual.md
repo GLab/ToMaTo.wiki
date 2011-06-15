@@ -7,10 +7,10 @@
       * [[OpenVzDevice]]
   * Available [[ConnectorTypes]]
 * The [[GraphicalEditor]]
-  * [[Wizard]]: A simple guide that explains how to quickly create large topologies using the wizard 
-integrated into the topology editor
 * Walkthroughs
   * [[UserTutorial]]: A simple guide that explains hot to setup a new topology
+  * [[Wizard]]: A simple guide that explains how to quickly create large topologies using the wizard 
+integrated into the topology editor
 * Explanations of key features:
   * [[LinkEmulation]]
   * [[PacketCapturing]]
