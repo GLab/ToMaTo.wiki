@@ -1,4 +1,6 @@
 # User Tutorial
+Warning: This tutorial is somewhat outdated and shows some UI elements that do not exist anymore.
+
 In this tutorial you will learn how to create and use topologies.
 
 First you have to navigate to the website, click on "Topologies" and login using your normal German-Lab credentials.
