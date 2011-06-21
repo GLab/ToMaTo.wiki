@@ -12,12 +12,14 @@ Known limitations include:
 ## Virtual Hardware
 The following hardware is emulated by qemu:
 
- * One processor
+ * One processor (SMP, 1 socket, 1 core)
  * 512 MB Ram
  * One hard-disk connected to the first IDE as master
  * Intel motherboard
  * Cirrus Logic GD5446 Video card
  * Intel E1000 network cards
+ * PS/2 mouse and keyboard (german layout)
+ * Additionally a USB tablet input device (for absolute mouse positioning)
 
 ## Console
 The console access is realized as vnc connection to the graphics output. The console will show exactly the output of the graphics card of the virtual machine. Keyboard or mouse events will be sent to the server via its emulated keyboad and mouse devices.
@@ -30,7 +32,11 @@ This has several implications:
 
 ## Images
 The hard-disk images are stored in the qcow2 format. When they are downloaded they can be run in Qemu. Disk images in the qcow2 format can be uploaded and run.
-For operating systems that have problems with hardware changes qemu should be configured to emulate the same hardware as in the testbed. This way even Windows operating systems can be run: 
+For operating systems that have problems with hardware changes qemu should be configured to emulate the same hardware as in the testbed.
+
+    kvm -cpu kvm64 -usbdevice tablet -smp sockets=1,cores=1 -nodefaults -vga cirrus -tdf -k de -enable-kvm  -net nic,model=e1000 ...
+
+This way even Windows operating systems can be run: 
 
 [[images/windows1.small.png]][(large image)](images/windows1.png)
 
