@@ -1,7 +1,7 @@
 # ToMaTo Installation
 ToMaTo needs a recent Debian-based system to run on (tested with Debian Squeeze and Ubuntu Karmic). For a minimal installation this system can be a virtual machine (even on a ToMaTo host). All the installation steps must be executes as root.
 
-1. Install the !ToMaTo repository by adding the following line to `/etc/apt/sources.list`
+1. Install the ToMaTo repository by adding the following line to `/etc/apt/sources.list`
 
         deb http://fileserver.german-lab.de/files/debian/ squeeze main
 
