@@ -1,23 +1,23 @@
 # Host setup 
 ToMaTo relies on the functionality provided by [Proxmox VE](http://pve.proxmox.com). All the installation steps must be executed as root.
 
-1. Install the !ToMaTo repository by adding the following line to `/etc/apt/sources.list`
+1. Install the ToMaTo repository by adding the following line to `/etc/apt/sources.list`
 
-`deb http://fileserver.german-lab.de/files/debian/ lenny main`
+        deb http://fileserver.german-lab.de/files/debian/ lenny main
 
 2. Update the repository data with
 
-`apt-get update`
+        apt-get update
 
-There might be a warning about a missing public key. This can be ignored as it will be fixed in the next step.
+    There might be a warning about a missing public key. This can be ignored as it will be fixed in the next step.
 
 3. Install the repository key with
 
-`apt-get install --allow-unauthenticated -y glab-debian-archive-keyring`
+        apt-get install --allow-unauthenticated -y glab-debian-archive-keyring
 
 4. Install the ToMaTo software with
 
-`apt-get install tomato-host`
+        apt-get install tomato-host
 
 5. Reboot the host to boot the new ToMaTo kernel
 
