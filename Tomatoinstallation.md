@@ -3,21 +3,21 @@ ToMaTo needs a recent Debian-based system to run on (tested with Debian Squeeze 
 
 1. Install the !ToMaTo repository by adding the following line to `/etc/apt/sources.list`
 
-    <code>deb http://fileserver.german-lab.de/files/debian/ squeeze main</code>
+        deb http://fileserver.german-lab.de/files/debian/ squeeze main
 
 2. Update the repository data with
 
-    <code>apt-get update</code>
+        apt-get update
 
     There might be a warning about a missing public key. This can be ignored as it will be fixed in the next step.
 
 3. Install the repository key with
 
-    `apt-get install --allow-unauthenticated -y glab-debian-archive-keyring`
+        apt-get install --allow-unauthenticated -y glab-debian-archive-keyring; apt-get update
 
-4. Install the !ToMaTo software with
+4. Install the ToMaTo software with
 
-    `apt-get install tomato-backend tomato-web`
+        apt-get install tomato-backend tomato-web
 
 5. Configure the ToMaTo backend by editing the file `/etc/tomato/tomato.conf`
 
@@ -26,14 +26,14 @@ ToMaTo needs a recent Debian-based system to run on (tested with Debian Squeeze 
 
 6. Start the ToMaTo backend with
 
-    `/etc/init.d/tomato-backend start`
+        /etc/init.d/tomato-backend start
 
 7. Configure the ToMaTo webfrontend by editing the file `/etc/tomato/webfrontend.conf`
 
 8. Activate the ToMaTo webfrontend in apache with
 
         a2ensite tomato-web
-        a2dissite 000-default
+        a2dissite default
         /etc/init.d/apache2 reload
 
 9. ToMaTo should be running
