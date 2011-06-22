@@ -16,5 +16,5 @@ ToMaTo generates capture files in the [pcap format](http://en.wikipedia.org/wiki
 The capture files created by ToMaTo can be used by a lot different programs:
 
 * [Wireshark](http://www.wireshark.org) - a graphical pcap explorer an analysis tool
-* [Cloudshark](http://www.xloadshark.org) - a web-based pcp explorer with a similar UI to Wireshark
+* [Cloudshark](http://www.cloudshark.org) - a web-based pcp explorer with a similar UI to Wireshark
 * [tcpreplay](http://tcpreplay.synfin.net/) - a Linux tool to replay pcap files
