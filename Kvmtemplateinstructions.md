@@ -55,7 +55,11 @@
 9. Create compressed image
  * On host:
 
-            qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 debian-5.0-glab_x86.qcow2
+            qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 debian-$VERSION-glab_$XARCH.qcow2
+
+ * $VMID=Any numeric identification
+ * $VERSION=numeric version (5.0 or 6.0)
+ * $XARCH=x86/x86_64               
 
 ## Ubuntu templates
 1. Create VM and boot with installer
@@ -163,8 +167,11 @@
 9. Create compressed image
  * On host:
 
-            qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 ubuntu-$version-glab_(x86|x86_64).qcow2
-
+            qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 ubuntu-$VERSION-glab_$XARCH.qcow2
+           
+ * $VMID=Any numeric identification
+ * $VERSION=numeric version (5.0 or 6.0)
+ * $XARCH=x86/x86_64                     
 
 ## Fedora templates
 
@@ -244,4 +251,8 @@ The following task sequence is for the installation of a fedora netinst media.
 9. Create compressed image
  * On host:
 
-            qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 fedora-$version-glab_(x86|x86_64).qcow2
+            qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 fedora-$VERSION-glab_$XARCH.qcow2
+ 
+ * $VMID=Any numeric identification
+ * $VERSION=numeric version (5.0 or 6.0)
+ * $XARCH=x86/x86_64 
