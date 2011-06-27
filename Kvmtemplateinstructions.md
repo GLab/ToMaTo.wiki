@@ -164,3 +164,84 @@
  * On host:
 
             qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 ubuntu-$version-glab_(x86|x86_64).qcow2
+
+
+## Fedora templates
+
+The following task sequence is for the installation of a fedora netinst media.
+
+1. Create VM and boot with installer
+ * 10 GB HDD (must be new, use qcow2)
+
+2. Start text mode installation
+ * Add 'linux text' to the boot options of the first grub menu entry 
+ * Language: english
+ * Keymap: de
+ * Set clock timezone to Europe/Berlin
+ * Partition: Use entire drive, no swap partition
+ * Root password: glab-root
+
+3. Configure network installation
+ * Setup IPv4 support with DHCP  
+ * Reboot
+
+4. Update and configure the system
+ * Upgrade installed pakages
+ 
+             yum -y check-update
+             yum -y update
+        
+ * Create 'user' account and set 'glab-user' as password
+
+             useradd user
+             passwd user 
+        
+5. Install additional software
+
+        yum -y  install tcpdump iperf screen 
+
+6. Disable network services
+ *  SSH daemon 
+ 
+            /etc/init.d/sshd stop
+            chkconfig --del sshd
+         
+ *  Other network services
+           
+            yum -y erase httpd* 
+            yum -y erase sendmail*
+            yum -y erase samba samba-common samba-client samba-swat
+            yum -y erase bind 
+
+7. Setup network
+ * Setup parameters for eth0
+ 
+            cat << EOF > /etc/sysconfig/network-scripts/ifcfg-eth0
+            DEVICE=eth0
+            BOOTPROTO=dhcp
+            ONBOOT=yes
+
+            EOF
+          
+ * Setup network service at system startup         
+ 
+            chkconfig --level 3 network on
+            
+8. Cleanup, clear logs and history
+
+        kill `pidof dhclient3`
+        echo > /etc/resolv.conf
+        yum clean all
+        rm /etc/ssh/ssh_host_*
+        find /var/log/ -name "*log" -type f |xargs  -I % sh -c "cat /dev/null > %" 
+        [ -f /var/log/wtmp ] && cat /dev/null > /var/log/wtmp
+        [ -f /var/log/wtmp ] && cat /dev/null > /var/log/messages
+        [ -f /var/log/debug ] && cat /dev/null > /var/log/debug
+        [ -f /root/.bash_history ] && cat /dev/null > /root/.bash_history
+        history -c
+        shutdown -h now
+
+9. Create compressed image
+ * On host:
+
+            qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 fedora-$version-glab_(x86|x86_64).qcow2
