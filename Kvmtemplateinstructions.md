@@ -56,3 +56,109 @@
  * On host:
 
             qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 debian-5.0-glab_x86.qcow2
+
+## Ubuntu templates
+1. Create VM and boot with installer
+ * 10 GB HDD (must be new, use qcow2)
+
+2. Start installation
+ * Language: english, germany
+ * Keymap: german, Germany - eliminate dead keys 
+ * Hostname: ubuntu
+ * Domain: [leer]
+ * Partition: Guided, full disk, single partition layout, no swap partition
+
+3. Configure the installation
+ * Username: user
+ * User password: glab-user
+ * Do not encrypt home directory
+ * No automatic updates 
+ * Select OpenSSH server in Software selection   
+ * Install grub
+ * Reboot
+
+4. Update the system
+
+        apt-get update
+        apt-get dist-upgrade
+
+5. Install additional software
+
+        apt-get install screen ssh tcpdump iperf
+
+6. Disable SSH service
+
+        /etc/init.d/ssh stop
+        update-rc.d -f ssh remove
+        mv /etc/init/ssh.conf /etc/init/ssh.conf-disabled
+
+7. SSH host-keys generation
+ * Create a System-V style init script
+ 
+             cat << EOF > /etc/init.d/ssh_gen_host_keys
+             #! /bin/sh
+             ### BEGIN INIT INFO
+             # Provides:             sshd_gen_host_keys
+		     # Required-Start:       $remote_fs $syslog
+             # Required-Stop:        $remote_fs $syslog
+             # Default-Start:        2 3 4 5
+             # Default-Stop:         0 1 6        
+             # Short-Description:    OpenBSD Secure Shell server
+             ### END INIT INFO
+
+              set -e
+
+             # /etc/init.d/ssh_gen_host_keys: create new host keys for the "secure shell(tm)" daemon 
+
+             case "\$1" in
+               start)
+                if [ ! -e /etc/ssh/ssh_host_rsa_key ]  || [ ! -e /etc/ssh/ssh_host_dsa_key ] || 
+                   [ ! -e /etc/ssh/ssh_host_rsa_key.pub ] || 
+                   [ ! -e /etc/ssh/ssh_host_dsa_key.pub ]; then
+                    rm -f /etc/ssh/ssh_host_*
+                    ssh-keygen -f /etc/ssh/ssh_host_rsa_key -N '' -t rsa > /dev/null 2>&1
+                    ssh-keygen -f /etc/ssh/ssh_host_dsa_key -N '' -t dsa > /dev/null 2>&1
+                    #ubuntu 11.x 
+                    sal=`grep -q ecdsa /etc/ssh/sshd_config`;
+                    [ $? -eq 0 ] && ssh-keygen -f /etc/ssh/ssh_host_ecdsa_key -N '' -t ecdsa  > /dev/null 2>&1
+                fi
+               ;;
+               stop)
+                # 
+               ;;
+               *)
+                echo "Usage: /etc/init.d/ssh_host_rsa_key {start} "  
+                exit 1;
+             esac
+
+             exit 0;
+
+             EOF
+ 
+ * Install ssh_gen_host_keys init script
+             
+             chmod a+x /etc/init.d/ssh_gen_host_keys
+             update-rc.d ssh_gen_host_keys start 15 2 3 4 5 . stop 85 0 1 6 .
+
+8. Set value 'glab-root' as root password
+
+        sudo passwd root
+
+9. Cleanup, clear logs and history
+
+        kill `pidof dhclient3`
+        echo > /etc/resolv.conf
+        apt-get --purge clean
+        rm /etc/ssh/ssh_host_*
+        find /var/log/ -name "*log" -type f |xargs  -I % sh -c "cat /dev/null > %" 
+        [ -f /var/log/wtmp ] && cat /dev/null > /var/log/wtmp
+        [ -f /var/log/wtmp ] && cat /dev/null > /var/log/messages
+        [ -f /var/log/debug ] && cat /dev/null > /var/log/debug
+        [ -f /root/.bash_history ] && cat /dev/null > /root/.bash_history
+        history -c
+        shutdown -h now
+
+10. Create compressed image
+ * On host:
+
+            qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 ubuntu-$version-glab_(x86|x86_64).qcow2
