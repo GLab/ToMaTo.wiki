@@ -66,6 +66,7 @@
  * Keymap: german, Germany - eliminate dead keys 
  * Hostname: ubuntu
  * Domain: [leer]
+ * Set clock timezone to Europe/Berlin
  * Partition: Guided, full disk, single partition layout, no swap partition
 
 3. Configure the installation
@@ -77,11 +78,16 @@
  * Install grub
  * Reboot
 
-4. Update the system
+4. Update and configure the system
+ * Upgrade installed pakages
+ 
+             apt-get update
+             apt-get dist-upgrade
+        
+ * Set value 'glab-root' as root password
 
-        apt-get update
-        apt-get dist-upgrade
-
+             sudo passwd root       
+        
 5. Install additional software
 
         apt-get install screen ssh tcpdump iperf
@@ -140,11 +146,7 @@
              chmod a+x /etc/init.d/ssh_gen_host_keys
              update-rc.d ssh_gen_host_keys start 15 2 3 4 5 . stop 85 0 1 6 .
 
-8. Set value 'glab-root' as root password
-
-        sudo passwd root
-
-9. Cleanup, clear logs and history
+8. Cleanup, clear logs and history
 
         kill `pidof dhclient3`
         echo > /etc/resolv.conf
@@ -158,7 +160,7 @@
         history -c
         shutdown -h now
 
-10. Create compressed image
+9. Create compressed image
  * On host:
 
             qemu-img convert -c -O qcow2 /var/lib/vz/images/$VMID/vm-$VMID-disk-1.qcow2 ubuntu-$version-glab_(x86|x86_64).qcow2
