@@ -115,6 +115,7 @@
  * $NS1, $NS2=nameserver IPs
 
 03. Start and enter the VM
+
         vzctl start $VMID
         vzctl enter $VMID
 
@@ -149,7 +150,7 @@
 05. Customize the installation 
  * Disable syslog sync 
 
-			sed -i -e 's@\([[:space:]]\)\(/var/log/\)@\1-\2@' /etc/*syslog.conf
+			sed -i -e 's@\([[:space:]]\)\(/var/log/\)@\1-\2@' /etc/*syslog.conf'
 		
  * Set locale to LANG=en_US.UTF-8 en_US.UTF-8 UTF-8"
  
@@ -243,6 +244,100 @@
         vzctl destroy $VMID
 
 
+## Fedora systems
+01. Ubuntu templates are customized for ToMaTo based on OpenVZ pre-created templates 
+
+ * Create a VM container 
+
+			vzctl $VMID create --ostemplate $TEMPLATE --hostname fedora 
+       		vzctl set $VMID --applyconfig pve.auto --save
+       		vzctl set $VMID --diskspace 5242880:5767168 --diskinodes 1000000:1100000 --save
+       		vzctl set --onboot no --save
+
+ * $TEMPLATE=a pre-created template (fedora-14-standard_14_amd64.tar.gz)
+ * $VMID=any empty vm id
 
 
+02. Setup the VM for network accessibility
 
+        vzctl set $VMID --searchdomain $DOMAIN --ipadd $IP --hostname test.$DOMAIN --nameserver $NS1 -- nameserver $NS2 --save
+
+ * $DOMAIN=dns search domain
+ * $IP=any empty ip
+ * $NS1, $NS2=nameserver IPs
+
+03. Start and enter the VM
+
+        vzctl start $VMID
+        vzctl enter $VMID
+
+04. Software packages 
+ * Remove unnecessary packages
+
+			yum -y erase aspell
+      		yum -y erase bind
+      		yum -y erase fetchmail
+      		yum -y erase httpd* 
+      		yum -y erase sendmail*
+      		yum -y erase m4 mailcap lynx procmail
+      		yum -y erase samba samba-common samba-client samba-swat 
+      		yum -y erase apr* cups*
+      		yum -y erase vim-enhanced vim-common
+      		yum -y erase diffutils  
+      		yum -y erase perl 
+
+ 
+ * Upgrade remaining packages
+    
+    		yum -y check-update
+			yum -y update
+
+
+ * Install additional packages (ssh, screen, iperf, tcpdump, ...)
+
+        	yum -y  install tcpdump iperf screen 
+
+05. Customize the installation 
+ * Disable syslog sync 
+
+			sed -i -e 's@\([[:space:]]\)\(/var/log/\)@\1-\2@' /etc/*syslog.conf'
+		
+ * Set locale to LANG=en_US.UTF-8 en_US.UTF-8 UTF-8"
+ 
+			echo -e  "LANGUAGE=\"en_US.UTF-8\"\nLANG=\"en_US.UTF-8\"\nLC_ALL=\"en_US.UTF-8\"" > /etc/sysconfig/i18n
+
+ * Set timezone
+ 
+ 			cp  /usr/share/zoneinfo/Europe/Berlin /etc/localtime
+		
+ * Disable all services
+
+        	chkconfig --del sshd
+        	service  sshd stop 
+		
+07. Cleanup, clear logs and history
+
+        kill `pidof dhclient3`
+        echo > /etc/resolv.conf
+        yum clean all
+        rm /etc/ssh/ssh_host_*
+        find /var/log/ -name "*log" -type f |xargs  -I % sh -c "cat /dev/null > %" 
+        [ -f /var/log/wtmp ] && cat /dev/null > /var/log/wtmp
+        [ -f /var/log/wtmp ] && cat /dev/null > /var/log/messages
+        [ -f /var/log/debug ] && cat /dev/null > /var/log/debug
+        [ -f /root/.bash_history ] && cat /dev/null > /root/.bash_history
+        history -c
+        /sbin/shutdown -h now
+
+08. Create template
+
+        pushd /var/lib/vz/private/$VMID
+        tar --numeric-owner -zcf /var/lib/tomato/template/openvz/fedora_$VERSION_glab_$XARCH.tar.gz .
+        popd
+
+ * $VERSION=numeric version (5.0 or 6.0)
+ * $XARCH=x86/x86_64
+
+09. Delete VM
+
+        vzctl destroy $VMID
