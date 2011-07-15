@@ -19,11 +19,11 @@ PostgreSQL is the database that is used in the German-Lab installation. It is a 
 
 ## Exporting and importing the ToMaTo data
 
-The `manage.py` script that comes with the ToMaTo backend can be used to dump and load the database contents in a generic database-agnostic format.
+The `manage.py` script that comes with the ToMaTo backend can be used to dump and load the database contents in a generic database-agnostic format. These commands might only work when run as user `tomato`, so ```sudo -u tomato ./manage.py ...```. Also note that the commands only work when the database is up-to-date with the current layout in the code. (See migration for details)
 
 ### Dumping the database
 
-The following command dumps the database to a file named "dump.json" in the 
+The following command dumps the database to a file named "dump.json" in the current directory:
 ```
 $ ./manage.py dumpdata tomato south > dump.json
 ```
@@ -35,7 +35,6 @@ The following command load a dump from a file named "dump.json" into the databas
 $ ./manage.py loaddata dump
 ```
 
-
 ## Database migrations
 
-As the database layout of ToMaTo changes, the database must be migrated to the new layout. ToMaTo automatically migrates old database schemas to the newest one.
+As the database layout of ToMaTo changes, the database must be migrated to the new layout. ToMaTo automatically migrates old database schemas to the newest one. (Backups should still be made before the migration.)
