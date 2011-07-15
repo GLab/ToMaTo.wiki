@@ -10,7 +10,8 @@ Repy is a reduced version of the Python programming language that allows to run 
   Some functionality from Python libraries is made available via special identifiers. (see below)
 * No `global` variables. Instead Repy has a dictionary `mycontext` that can be used to store global variables.
 * No user input via `input` or `raw_input`.
-* Some Python builtins are not available. The most important are 
+* Some Python builtins are not available. The most important are
+  * `print`
   * `eval` and `execfile`
   * `lambda`
   * `reload`
