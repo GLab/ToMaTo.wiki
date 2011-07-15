@@ -20,6 +20,7 @@ Repy is a reduced version of the Python programming language that allows to run 
   * `super`
   * `unicode`
   * `yield`
+  * `hasattr`, `getattr` and `setattr`
 * Parameters are passed as `callargs` instead or `sys.argv` and start with index 0 instead of 1 (`sys.argv[0]` is the script itself).
 
 ## Methods available to Repy scripts
