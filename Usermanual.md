@@ -3,7 +3,7 @@
 * Basic Information
   * [[TopologyTerminology]]
   * Available [[DeviceTypes]]
-      * [[ProgramableDevice]]
+      * [[ProgrammableDevice]]
       * [[OpenVzDevice]]
       * [[KvmDevice]]
   * Available [[ConnectorTypes]]
