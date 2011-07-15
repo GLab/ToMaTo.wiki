@@ -23,5 +23,49 @@ Repy is a reduced version of the Python programming language that allows to run 
 
 ## Methods available to Repy scripts
 
+### Output methods
+`echo(message)` will print the message (followed by a newline) to the console.
+
+`print_exc(exception)` will print an exception and a stack trace to the console.
+
+### Threading/Locking methods
+`createlock`
+
+`getthreadname`
+
+`createthread`
+
+### Misc. methods
+`exitall`
+
+`sleep`
+
+`randombytes`
+
+`getruntime`
+
+`getlasterror`
+
+### Networking methods
+`tuntap_read(dev, timeout=None)` will read one packet from the given network device `dev` and return this packet as a byte string.
+The method will block until a packet arrives at the device but at most `timeout` seconds (forever if `timeout=None`). If no packet has been received before the timeout, `None` will be returned.
+It is an error if the device does not exist.
+
+`tuntap_read_any(timeout=None)` will read one packet from any network device and return it.
+The return value will be a tuple `(dev, packet)` of the incoming device and the packet as a byte string. 
+The first packet that arrives at a network device will be returned.
+The method will block until a packet arrives at a device but at most `timeout` seconds (forever if `timeout=None`). If no packet has been received before the timeout, `(None, None)` will be returned.
+It is an error to call this method if no network devices exist.
+
+`tuntap_send(dev, data)` will send the packet `data` via the network device `dev`. The packet must be a byte string.
+It is an error if the device does not exist.
+
+`tuntap_list()` will return a list of all available network devices.
+
+`tuntap_info(dev)` will return a dictionary containing detailed information about the networking device `dev`.
+
+### Struct
+The [struct library](http://docs.python.org/library/struct.html) is available via `struct` (no import needed). This library can be used to encode and decode binary data structures.
 
 ## ToMaTo library
+The [tomato library](http://github.com/dswd/ToMaTo/tree/master/repy/tomatolib) contains implementations of protocols and nodes. This library is extensible, so please feel free to [[contribute]].
