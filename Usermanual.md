@@ -3,8 +3,9 @@
 * Basic Information
   * [[TopologyTerminology]]
   * Available [[DeviceTypes]]
-      * [[KvmDevice]]
+      * [[ProgramableDevice]]
       * [[OpenVzDevice]]
+      * [[KvmDevice]]
   * Available [[ConnectorTypes]]
 * The [[GraphicalEditor]]
 * Walkthroughs
@@ -18,6 +19,7 @@ integrated into the topology editor
 * [[UserFAQ]]
 * Advanced Usage
   * [[APIUsage]]
+  * [[Repy]] language description
 * Evaluation
   * [[SpeedTest]]
   * [[EmulationTest]]
