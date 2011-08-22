@@ -49,7 +49,7 @@ Note that if the jitter is higher than the delay all resulting negative per pack
 
 ### Delay distribution
 
-![Delay distributions](images/distr.png)
+![Different delay distributions with delay=50ms and jitter=10ms](images/distr.png)
 
 The delay jitter can be allied with a _uniform_ distribution meaning that all values in the jitter range are equally likely (this is the default).
 
