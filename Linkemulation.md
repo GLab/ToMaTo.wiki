@@ -49,11 +49,13 @@ Note that if the jitter is higher than the delay all resulting negative per pack
 
 ### Delay distribution
 
+![Delay distributions](images/distr.png)
+
 The delay jitter can be allied with a _uniform_ distribution meaning that all values in the jitter range are equally likely (this is the default).
 
 The _normal_ distribution has a higher probability for values near the configured delay but is still symmectric for values higher and lower than the configured delay.
 
-The _pareto_ distribution follows a power law where must of the delays are a little lower than the configured delay and some delays are much higher but the average is still the configured delay.
+The _pareto_ distribution follows a power law where most of the delays are a little lower than the configured delay and some delays are much higher.
 
 The _paretonormal_ distribution is a mixture of both distributions with 75% pareto and 25% normal distribution.
 
