@@ -57,7 +57,7 @@ The _pareto_ distribution follows a power law where most of the delays are a lit
 
 The _paretonormal_ distribution is a mixture of both distributions with 75% pareto and 25% normal distribution.
 
-Note that only the uniform distribution guarantees that the per packet delay will be in [delay-jitter .. delay+jitter].
+Note that only the uniform distribution guarantees that the per packet delay will be in [delay-jitter .. delay+jitter] and that the median of the pareto distribution is lower than the configured delay
 
 ![Different delay distributions with delay=50ms and jitter=10ms](images/distr.png)
 
