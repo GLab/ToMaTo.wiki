@@ -22,6 +22,12 @@ The TBF buffer is sized so that 25ms of data (at the maximal rate) can be buffer
 The netem buffer is sized so that enough packets of an average size of 250 bytes can be delayed by the configured delay to reach the configured maximal bandwidth without causing loss.
 
 
+### A note on transitions
+
+Due to technical restrictions changes to the link emulation settings can only be applied in two steps: First the token bucket filter is changed to apply the new bandwidth settings, which results in the Netem queue being temporarily removed. After this the Netem queue that does all the other link emulation is reestablished.
+
+Because of this two-step process there is a short gap between these steps where only the bandwidth is enforced but the delay, loss, etc. are not applied and the link has perfect properties. In most cases this gap is too short to be noticeable but sometimes, depending on load, scheduling can result in the gap length rising to about 10ms (The length of a scheduler time slice).
+
 ![Link Emulation](images/editor/link_emulation.png)
 
 ## Bandwidth limitations
