@@ -11,7 +11,7 @@ controlled by the central backend. The host hypervisor consists of a Linux opera
 
 - Proxmox VE as virtualization tool for virtual machines
 - Tinc as virtualization tool for virtual networks
-- Dummynet as link emulation tool
+- TC/Netem as link emulation tool
 
 The host component allows the central backend to conﬁgure and control these tools via SSH.
 
