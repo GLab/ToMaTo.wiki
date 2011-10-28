@@ -20,6 +20,8 @@ ToMaTo needs a recent Debian-based system to run on (tested with Debian Squeeze 
 
         $ apt-get install tomato-backend tomato-web
 
+    If the database configuration prompts for a password, just press ENTER. (Password-less database access)
+
 5. Configure the ToMaTo backend by editing the file `/etc/tomato/backend.conf`
 
     If the default htpasswd backend should be used the admin password must be set with
