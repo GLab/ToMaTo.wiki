@@ -35,6 +35,27 @@ This has several implications:
 The root file-system is stored in a folder on the host machine. The file-system can be download and uploaded as a tar archive compressed with gzip (.tgz).
 When extracting such an image keep in mind that file ownership can only be set properly if the user has root permissions and all the users and groups in the image exist. When this is not done properly the resulting compressed archive will not be bootable.
 
+## Scripting
+OpenVZ devices can be controlled with scripts using the execute API command.
+In the [[command-line client|Apiusage]] the following command will execute a command on an OpenVZ device.
+    
+    top_action(TOPID, "execute", "device", "openvz1", attrs={"cmd": "echo Hello World"})
+
+### Looping over all OpenVZ Devices in a topology
+   
+    for (name, dev) in top_info(TOPID)["devices"].iteritems():
+      if dev["attrs"]["type"] == "openvz" and dev["attrs"]["state"] == "started":
+        res = top_action(TOPID, "execute", "device", name, {"cmd": "echo Hello World"})
+        print "%s: %s" % (name, res)
+
+### Enabling ssh daemon on a device
+
+    top_action(TOPID, "execute", "device", DEVNAME, {"cmd": "for daemon in ssh sshd; do [ -f /etc/init.d/$daemon ] && /etc/init.d/$daemon start; done; true"})
+
+### Retrieving the IP address of a device
+
+    top_action(TOPID, "execute", "device", DEVNAME, {"cmd": "ip addr | fgrep 'scope global'"})
+
 ## Templates
 The templates for OpenVZ devices are located at [[https://fileserver.german-lab.de/files/glabnetman/templates/openvz]]
 Other templates can be found at [[http://wiki.openvz.org/Download/template/precreated]]
