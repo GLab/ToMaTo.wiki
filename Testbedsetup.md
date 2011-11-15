@@ -4,13 +4,13 @@ This guide explains how to setup your own ToMaTo testbed.
 
 ## Determine your need
 
-This is a basic step but still it is very important. ToMaTo scales well and some decisions can be changes later on but if you start out right you can save some work.
+This is a basic step but still it is very important. ToMaTo scales well and some decisions can be changed later on, but if you start out right you can save some work.
 
 An important question is how big the testbed will be and whether you need customizations.
 
 ## 1. Install the hosts
 
-ToMaTo hosts are based upon [Proxmox VE](http://pve.proxmox.com). The [[HostSetup]] page explains how to setup  ToMaTo hosts based on Proxmox and also lists the supported Proxmox versions. A testbed can consist of any number of hosts so a test installation can start with one host.
+ToMaTo hosts are based upon [Proxmox VE](http://pve.proxmox.com). The [[HostSetup]] page explains how to setup  ToMaTo hosts based on Proxmox and also lists the supported Proxmox versions. A testbed can consist of any number of hosts, so a test installation can start with one host.
 
 It is important to note that even for a test installation the hosts must be physical machines and not virtual machines. This is a technical limitation of the virtualization technologies used by ToMaTo.
 
@@ -19,7 +19,7 @@ The hosts must be reachable by the backend and no traffic filtering, port blocki
 
 ## 2. Install the backend and web-frontend
 
-The backend will control the whole testbed and offer the XML-RPC API. The web-frontend will use offer a web-page to the users and relay all requests to the backend using the XML-RPC API.
+The backend will control the whole testbed and offer the XML-RPC API. The web-frontend will offer a web-page to the users and relay all requests to the backend using the XML-RPC API.
 
 Technically these two parts can be on different hosts but there is no reason for that (maybe on really huge testbeds)
 
