@@ -22,10 +22,7 @@ This plugin can be useful as a fallback solution to offer administrator access i
 
 The htpasswd plugin uses a htpasswd file that contains user data. The passwords are stored in a hashed form as normal for htpasswd files. One username can be configured to have administrator privileges. For each request the file is reloaded so changes to the file can happen while the backend is running.
 
-Htpasswd files can be edited on the command-line via the `htpasswd` tool. Also some frontend for editing these files via a web-interface exist:
-
-  * [HtpwManager](http://htpwmanager.sourceforge.net)
-  * [Useradmin](http://webuseradmin.com) (currently down)
+Htpasswd files can be edited on the command-line via the `htpasswd` tool. Also some frontend for editing these files via a web-interface exist.
 
 This plugin is perfect for very small setups or test installations.
 
