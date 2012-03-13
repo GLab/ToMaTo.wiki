@@ -18,7 +18,7 @@ PostgreSQL is the database that is used in the German-Lab installation. It is a 
 
 ### Raising the connection limit
 
-The default database connection limit of PostgreSQL is set to 100 which can be reached by ToMaTo is several users are running a lot tasks in parallel. In the config file `postgresql.conf` the value `max_connections` can be raised to allow more concurrent connections. If the postgres server then hits the shared memory limit, the sysctl value `kernel.shmmax` needs to be increased. (See [the PostgreSQl documentation](http://www.postgresql.org/docs/current/static/kernel-resources.html) for more details.)
+The default database connection limit of PostgreSQL is set to 100 which can be reached by ToMaTo if several users are running a lot tasks in parallel. In the config file `postgresql.conf` the value `max_connections` can be raised to allow more concurrent connections. If the postgres server then hits the shared memory limit, the sysctl value `kernel.shmmax` needs to be increased. (See [the PostgreSQl documentation](http://www.postgresql.org/docs/current/static/kernel-resources.html) for more details.)
 
 
 ## Exporting and importing the ToMaTo data
