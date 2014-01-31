@@ -7,9 +7,13 @@ The user manual covers topics of major interest for ToMaTo users.
  * [[Topology Terminology|TopologyTerminology]]
  * The [[Graphical Editor|GraphicalEditor]]
  * Available [[Device Types|DeviceTypes]] and [[Connector Types|ConnectorTypes]]
+   * [[OpenVZ|OpenVZDevice]]
+   * [[KVM|KVMDevice]]
+   * [[Programmable Device (Repy)|ProgrammableDevice]]
  * [[Connections]]
    * [[Link Emulation|LinkEmulation]]
    * [[Packet Capturing|PacketCapturing]]
+   * [[Executable Archives|ExecutableArchives]]
 
 ## [[Administrator Manual|AdministratorManual]]
 The administrator manual covers topics of major interest for ToMaTo administrators.
