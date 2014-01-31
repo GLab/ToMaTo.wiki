@@ -10,6 +10,8 @@ Capturing can be set up to filter packets to capture. Filter expressions are des
 
 The timestamp in the capture files do not exactly correspond with the time of sending the packet in the virtual machine since the scheduling might introduce a delay. However the timestamp is guaranteed to be between the time of sending and the time of the forwarding to the connection.
 
+Also note that hosts (which are distributed over multiple continents) may have a clock offset to each other, which is usually below 1s.
+
 ## Analysis programs
 
 ToMaTo generates capture files in the [pcap format](http://en.wikipedia.org/wiki/Pcap). When downloaded from the hosts multiple capture files are packed into a tar.gz archive.
