@@ -21,14 +21,14 @@ The user manual covers topics of major interest for ToMaTo users.
   * [[SpeedTest]]
   * [[EmulationTest]]
 
-## Administrator Manual|AdministratorManual
+## Administrator Manual
 The administrator manual covers topics of major interest for ToMaTo administrators.
 
  * [[TestbedSetup]] explains how to run your own ToMaTo testbed
  * [[HostSetup]] instructions
  * [[ToMaToInstallation]] instructions
 
-## Developer Manual|DeveloperManual
+## Developer Manual
 The developer manual covers topics of major interest for ToMaTo developers.
 
  * [[APIDocumentation]]
