@@ -43,4 +43,4 @@ You can get the captures from the connection's right-click menu.
  * For download: Download for Wireshark or Cloudshark.
  * Via network: Live Viewing
 
-**Packet filter expression:** Filter packets by a wireshark filter. More information at the [wireshark-filter](http://www.wireshark.org/docs/man-pages/wireshark-filter.html) man page.
+**Packet filter expression:** Filter packets by a wireshark filter. More information at the [pcap-filter](http://www.tcpdump.org/manpages/pcap-filter.7.html) man page.
