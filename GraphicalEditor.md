@@ -58,13 +58,13 @@ There are two ways to connect elements:
 Elements can be configured. Options may be unavailable in the states "prepared" or "started".
 To configure an element, right-click on it and select _configure_. Every configuration window has a _?_-botton in its top-right corner in case you need information about the specific settings.
 
-####Changing the states of elements
+####Changing the [[states|Devices]] of elements
 Elements' states can be changed in their right-click menu (_Prepare_,_Start_,_Stop_,_Destroy_). The menu allows to do these actions on all elements at once.
 
-####Handling [[Disk Images|DiskImages]]
+####Handling [[Disk Images|Devices#wiki-disk-images]]
 In the state _prepared_, the disk image of a device can be uploaded, downloaded, or reset to a template from the element's right-click menu, in the submenu called _Disk Image_.
 
-####[[Executable Archives|ExecutableArchives]]
+####[[Executable Archives|Devices#wiki-executable-archives]]
 Executable archives can be uploaded or downloaded, or the state of execution can be queried, from the right-click menu of a device, in the submenu called _Executable Archive_.
 
 ####Resource Usage
