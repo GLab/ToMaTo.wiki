@@ -1,5 +1,5 @@
 # Device Types
-Since version 2.1 ToMaTo supports three types of devices: Programmable (_Repy_) Devices, KVM and OpenVZ virtual machines.
+Since version 2.1 ToMaTo supports three types of [[devices]]: Programmable (_Repy_) Devices, KVM and OpenVZ virtual machines.
 
 ## [[OpenVZ Device|OpenVZDevice]]
 OpenVZ devices are light-weight virtual machines that translate kernel calls to kernel calls of the host kernel. OpenVZ offers complete usermode access to the virtual machines and a limited kernel-mode access. The kernel mode access allows to:
