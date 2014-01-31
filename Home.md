@@ -6,7 +6,7 @@ The user manual covers topics of major interest for ToMaTo users.
 
  * [[Topology Terminology|TopologyTerminology]]
  * The [[Graphical Editor|GraphicalEditor]]
- * Available [[Device Types|DeviceTypes]] and [[Connector Types|ConnectorTypes]]
+ * [[Devices]] and [[Device Types|DeviceTypes]]
    * [[OpenVZ|OpenVZDevice]]
    * [[KVM|KVMDevice]]
    * [[Programmable Device (Repy)|ProgrammableDevice]]
