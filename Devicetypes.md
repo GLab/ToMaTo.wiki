@@ -1,7 +1,7 @@
 # Device Types
 Since version 2.1 ToMaTo supports three types of devices: Programmable (_Repy_) Devices, KVM and OpenVZ virtual machines.
 
-## [[OpenVZDevice]]
+## [[OpenVZ Device|OpenVZDevice]]
 OpenVZ devices are light-weight virtual machines that translate kernel calls to kernel calls of the host kernel. OpenVZ offers complete usermode access to the virtual machines and a limited kernel-mode access. The kernel mode access allows to:
 
   * Manage networking hardware
@@ -14,14 +14,14 @@ Common problems with OpenVZ stem from these limitations:
   * No NFS mounting
   * No graphical hardware, and thus no desktop environent possible
 
-## [[KVMDevice]]
+## [[KVM Device|KVMDevice]]
 KVM devices are heavy-weight virtual machines that emulate a whole computer with generic hardware. Most things that are possible on physical computers is also possible on KVM. Most operating systems run on KVM. Known limitations include:
 
   * Virtualization solutions might not work. Since the virtual machine itself is virtualized it does not expose the AMD-V/VT-x processor features to the guest operating system.
   * The hardware clock runs on GMT time zone. This will be a problem with Microsoft operating systems since they assume the hardware clock to be local time.
   * Timer precision will not be as high as on real hardware since the virtual machine's process is scheduled by the host system.
 
-## [[ProgrammableDevice]]
+## [[Programmable Device (Repy)|ProgrammableDevice]]
 Programmable devices are essentially scripts that can work with networking packages. These scripts can be written in a Python dialect called [[Repy]] and can read and write raw Ethernet packets to/from their network interfaces. Programmable devices are very light-weight as they are just small Python scripts.
 
 ## Choice of device type
