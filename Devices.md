@@ -1,4 +1,5 @@
 Devices are OpenVZ machines, KVM machines, or programmable devices.
+See [[Device Types|DeviceTypes]] for a comparison of the different types.
 
 ## States
 Devices have a certain state associated with them that determines their readiness and the possible actions. Interfaces always have the state of the device they belong to.
