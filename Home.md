@@ -14,6 +14,7 @@ The user manual covers topics of major interest for ToMaTo users.
    * [[Link Emulation|LinkEmulation]]
    * [[Packet Capturing|PacketCapturing]]
    * [[Executable Archives|ExecutableArchives]]
+ * [[API Usage|APIUsage]]
 
 ## [[Administrator Manual|AdministratorManual]]
 The administrator manual covers topics of major interest for ToMaTo administrators.
