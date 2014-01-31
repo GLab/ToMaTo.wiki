@@ -1,7 +1,7 @@
 Devices are OpenVZ machines, KVM machines, or programmable devices.
 
 ## States
-Devices and connectors have a certain state associated with them that determines their readiness and the possible actions. Interfaces always have the state of the device they belong to.
+Devices have a certain state associated with them that determines their readiness and the possible actions. Interfaces always have the state of the device they belong to.
 In the state _created_, the device or connector is part of the topology and stored in the ToMaTo database. In this state the element cannot be used but can freely be configured and manipulated. In this state the element consumes no resources.
 The state _prepared_ means that the element is deployed to the ToMaTo testbed but is not ready to be used. For devices, this means that the device (usually a virtual machine) has been allocated and reserved but is not running, for connectors this means that all resources needed to run the connector have been reserved, and that all configuration that is needed to run the connector has been deployed to the ToMaTo testbed but the connector has not been started. In this state the element only consumes disk storage but no memory or no CPU power. As long as a device is in prepared, it will keep its _disk image_, so no data loss will occur when putting a device from _started_ to _prepared_.
 The state _started_ means that the element is running and can be used. In this state the element consumes the most resources so elements that are not needed should be kept in a lower state if possible.
