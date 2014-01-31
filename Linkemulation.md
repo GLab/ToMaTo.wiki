@@ -32,11 +32,11 @@ Because of this two-step process there is a short gap between these steps where 
 
 ## Bandwidth limitations
 
-Bandwidth limitations can be set on connections to limit the maximal data rate. The bandwidth limitation must be configured in kilobits per second. The default bandwidth limitation for all connections (if no limit is configured) is 10 MBits.
+Bandwidth limitations can be set on connections to limit the maximum data rate. The bandwidth limitation must be configured in kilobits per second. The default bandwidth limitation for all connections (if no limit is configured) is 10 MBits.
 
 Note that due to the token bucket filter short bursts can have a higher effective bandwidth than the configured limit but the sustained bandwidth is limited by the configured maximum.
 
-Also note that traffic that exceeds the limit first fills the buffers and then is dropped if the buffers are full. See above for an explanation of the buffer sizes.
+Also note that traffic that exceeds the limit first fills the buffers and is then dropped if the buffers are full. See above for an explanation of the buffer sizes.
 
 
 ## Delay
