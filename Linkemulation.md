@@ -2,7 +2,9 @@
 
 Link emulation is an important feature for some experiments. Link emulation means that conditions of real networks and their effects on traffic are emulated in an environment with different conditions.
 
-ToMaTo supports an extended set of link characteristics based on the tc/netem capabilities. With ToMaTo, users can add _packet loss_, _packet duplication_, _packet corruption_, _delay_, and _bandwith limitation_ to existing connections. These conditions are applied to the data that flows over the connection additionally to the conditions that it already possesses. The conditions can be set separately on each direction of a conection. The emulated conditions can be changed any time (even on running connectors) in the [[GraphicalEditor]].
+ToMaTo supports an extended set of link characteristics based on the tc/netem capabilities. With ToMaTo, users can add _packet loss_, _packet duplication_, _packet corruption_, _delay_, and _bandwith limitation_ to existing connections. These conditions are applied to the data that flows over the connection additionally to the conditions that it already possesses. The conditions can be set separately on each direction of a conection. The emulated conditions can be changed any time (even on running connectors) in the [[GraphicalEditor]] (configure a connection).
+
+Link emulation cannot be done on connections between an external network and a target element. If you need link emulation on such a connection, place a switch between them and enable link emulation on the connection between the target element and the switch
 
 
 ## Mode of operation
