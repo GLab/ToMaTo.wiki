@@ -4,12 +4,12 @@ The Topology Management Tool (ToMaTo) is a networking testbed, giving researcher
 ## [[User Manual|UserManual]]
 The user manual covers topics of major interest for ToMaTo users.
 
- * [[TopologyTerminology]]
- * The [[GraphicalEditor]]
- * Available [[DeviceTypes]] and [[ConnectorTypes]]
- * Explanations of key features:
-   * [[LinkEmulation]]
-   * [[PacketCapturing]]
+ * [[Topology Terminology|TopologyTerminology]]
+ * The [[Graphical Editor|GraphicalEditor]]
+ * Available [[Device Types|DeviceTypes]] and [[Connector Types|ConnectorTypes]]
+ * [[Connections]]
+   * [[Link Emulation|LinkEmulation]]
+   * [[Packet Capturing|PacketCapturing]]
 
 ## [[Administrator Manual|AdministratorManual]]
 The administrator manual covers topics of major interest for ToMaTo administrators.
