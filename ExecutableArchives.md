@@ -5,7 +5,7 @@ Executable Archives are an easy way to control your devices or transmit data to 
 Every device has an *archive directory*. You can download its content as an archive, or upload own data and thereby replacing the current content of an archive.
 
 ###Automatic execution
-When you upload an archive, the testbed device will look for a bash script called auto_exec.sh in the archive's root directory. If this *start script* exists, it will be executed after the archive has been extracted. A ToMaTo client can check the state of execution (running or finished?) at any time.
+When you upload an archive, the testbed device will look for a bash script called **auto_exec.sh** in the archive's root directory. If this *start script* exists, it will be executed after the archive has been extracted. A ToMaTo client can check the state of execution (running or finished?) at any time.
 
 If the device is in state prepared at the time of uploading, the auto-execution will be done after the next start.
 
@@ -29,3 +29,13 @@ The guest modules consist of a daemon, which waits for the start script to appea
 Guest modules are currently only available for linux systems. If you are unsure whether a template has the guest modules installed, check whether you see a "not-installed" warning in the device's configuration window.
 
 If guest modules are missing, upload and download are still possible. Check the description of the [[device type|DeviceTypes]] for more information.
+
+##The Status Directory
+To realize the communication from the device to ToMaTo, executable archives use the so-called *status directory*. It is usually found as a directory called **exec_status** in the archive dir.
+
+Usually, you should not need to touch its contents (except for the custom status).
+
+It may contain the following files:
+* **custom** A file which contains the custom status.
+* **running** A file which has a unix timestamp written to it. If it exists and the timestamp is not older than 10 minutes, the script is assumed to be running.
+* **done** An empty file. if it exists, the script has finished without a detected crash.
