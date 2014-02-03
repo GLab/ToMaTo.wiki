@@ -29,9 +29,7 @@ The administrator manual covers topics of major interest for ToMaTo administrato
 Before starting, you should get familiar with [[ToMaTo's architecture|Architecture]]
 
 ###Installation of ToMaTo
- * [[Testbed Setup|TestbedSetup]] explains how to run your own ToMaTo testbed
-   * [[Host Setup|HostSetup]] instructions
-   * [[ToMaTo Installation|ToMaToInstallation]] instructions
+ * Coming soon...
 
 ###Configuration of ToMaTo
  * [[Organizations]]
