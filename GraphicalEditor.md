@@ -6,7 +6,8 @@ All actions on the topology are immediately executed, there is no save button or
 
 
 ##Overview
-INSERT IMAGE
+![](images/editor_overview.png)
+
 The interface of the editor is split into two parts: The menu and the workspace.
 
 The workspace shows a representation of the topology. Elements can be added, moved, configured, connected and deleted. Everything in it has a right-click menu for further options. To handle a connection, use the blue square on it.
