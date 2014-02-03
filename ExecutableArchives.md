@@ -33,9 +33,10 @@ If guest modules are missing, upload and download are still possible. Check the 
 ##The Status Directory
 To realize the communication from the device to ToMaTo, executable archives use the so-called *status directory*. It is usually found as a directory called **exec_status** in the archive dir.
 
-Usually, you should not need to touch its contents (except for the custom status).
+If the status directory exists, auto-execution will not be done in order to prevent multiple executions.
 
-It may contain the following files:
+###Contents
+Usually, you should not need to touch its contents (except for the custom status). It may contain the following files:
 * **custom** A file which contains the custom status.
 * **running** A file which has a unix timestamp written to it. If it exists and the timestamp is not older than 10 minutes, the script is assumed to be running.
-* **done** An empty file. if it exists, the script has finished without a detected crash.
+* **done** An empty file. If it exists, the script is assumed to have finished without a crash.
