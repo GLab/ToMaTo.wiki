@@ -31,7 +31,7 @@ The topology tab contains options which are specific to the topology, like user 
  * *Rename*: Rename the topology.
  * *Export*: Export the topology. This does not export disk images. After an import, everything will be in state _created_.
  * *Delete*: Delete the topology and all its elements.
- * *Users & Permissions* Add users to the topology according to the [[topology permission system|TopologyPermissionSystem]].
+ * *Users & Permissions* Add users to the topology according to the [[topology permission system|TopologyPermissions]].
 
 ####Options
 The options tab is used to configure the editor's behavior. Options are saved per topology.
@@ -39,7 +39,7 @@ The options tab is used to configure the editor's behavior. Options are saved pe
  * *Snap to Grid*: Elements will not move freely, but align on a grid, if enabled. Enabling it will not move your elements from their current position, even if they are not aligned.
  * *Colorify Segments* Connections will be painted in colors according to network segments. Network segments are seperated by devices, but not by network elements. Devices can be configured not to seperate segments.
  * *Fixed Positions*: Do not allow to move elements
- * *Debug mode*: Add the _Debug_ menu entry to every right-click menu. This will show the element's ]]API representation|APIDocumentation]]
+ * *Debug mode*: Add the _Debug_ menu entry to every right-click menu. This will show the element's [[API representation|APIDocumentation]]
 
 
 ###Workspace
