@@ -7,3 +7,8 @@ For every user, it is possible to set [[user permissions|UserPermissions]].
 
 ##Origin
 TODO.
+
+##Management
+Administrators can see a list of all user accounts.
+
+Newly registered users must be approved before they can allocate resources on hosts (this means, they have the "Over Quota" [[flag|UserPermissions]] set). There is a list available which shows new user registrations which have to be approved.
