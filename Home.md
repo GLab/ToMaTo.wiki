@@ -28,10 +28,8 @@ The user manual covers topics of major interest for ToMaTo users.
 ## Administrator Manual
 The administrator manual covers topics of major interest for ToMaTo administrators.
 
-Before starting, you should get familiar with [[ToMaTo's architecture|Architecture]]
-
-###Installation of ToMaTo
- * Coming soon...
+ * [[ToMaTo's architecture|Architecture]]
+ * [Installation of ToMaTo components](http://tomato.readthedocs.org/en/latest/)
 
 ###Configuration of ToMaTo
  * [[Organizations]]
