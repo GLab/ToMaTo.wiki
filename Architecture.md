@@ -6,7 +6,7 @@ ToMaTo consists of three modules, the _host system_, the central _backend_ and t
 
 ## Host system
 
-The host system runs on all hosts of the experimental facility and offers virtualized resources to be
+The host system runs on all [[hosts]] of the experimental facility and offers virtualized resources to be
 controlled by the central backend. The host hypervisor consists of a Linux operating system with the following major components installed:
 
 - Proxmox VE as virtualization tool for virtual machines
