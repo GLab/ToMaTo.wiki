@@ -14,7 +14,11 @@ The interface of the editor is split into two parts: The menu and the workspace.
 
 The workspace shows a representation of the topology. Elements can be added, moved, configured, connected and deleted. Everything in it has a right-click menu for further options. To handle a connection, use the blue square on it.
 
-The menu offers additional options.
+Every element has a configure option which brings up a configuration window:
+
+![](images/configwindow_device.png)
+
+The menu offers functionality which is not bound to a certain element.
 
 ###Menu
 
