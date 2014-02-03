@@ -15,6 +15,11 @@ controlled by the central backend. The host hypervisor consists of a Linux opera
 
 The host component allows the central backend to conﬁgure and control these tools via SSH.
 
+### Sites and Organizations
+For easier management, hosts are devided into *sites*. A site consists of multiple hosts which are on the same topological location.
+
+Every site belongs to an organization. User permissions can be set so that a certain user may only configure the hosts and sites belonging to their organization.
+
 
 ## Backend
 
@@ -22,7 +27,7 @@ The backend is realized as a central component to allow easy resource management
 
 The backend also manages user authentication and authorization and provides very basic accounting. Using [[AuthenticationPlugins]], existing user accounts can be easily integrated into the backend.
 
-The backend offers an XML RPC interface to be used by frontend tools. Currently only one real frontend exists, but the API is generic enough to allow other frontends as well.
+The backend offers an XML RPC interface to be used by frontend tools. Currently only one real frontend exists, but the API is generic enough to allow for other frontends as well.
 
 
 ## Webfrontend
