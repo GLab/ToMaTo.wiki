@@ -136,3 +136,7 @@ see [[KvmTemplateInstructions]] for detailed instructions
    * user:glab-user
  * Remarks:
    * Passwords should be changed immediately
+
+## [[Executable Archives|ExecutableArchives]]
+The archive directory is realized as a virtual floppy disk. If the guest modules are not installed, you can mount it as a vFAT device. You should use the 'sync' option to make sure your changes are directly visible to ToMaTo.
+On Linux devices, it is usually found at /dev/fd0.
