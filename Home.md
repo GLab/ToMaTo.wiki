@@ -13,12 +13,13 @@ The user manual covers topics of major interest for ToMaTo users.
      * [[KVM|KVMDevice]]
      * [[Programmable Device (Repy)|ProgrammableDevice]]
    * [[Console Access|Consoleaccess]]
+   * [[Templates]]
+   * [[Executable Archives|ExecutableArchives]]
  * [[Connections]]
    * [[Link Emulation|LinkEmulation]]
    * [[Packet Capturing|PacketCapturing]]
  * Features
    * [[Collaboration|TopologyPermissions]]
-   * [[Executable Archives|ExecutableArchives]]
  * [[API Usage|APIUsage]]
 
 * Evaluation
