@@ -13,7 +13,7 @@ The process of bringing a topology element from the state created to prepared is
 State transitions of topology elements might be restricted because of the state of other elements of the topology.
 For convenience, the topology offers state transitions that bring the whole topology to a certain state, even doing two consecutive state transitions to some elements and obeying the order of state transitions for the specific elements.
 
-##Templates and Images
+##[[Templates]] and Images
 Every device has a template. When a device is prepared, this template will be used as its initial disk image. The disk image is a virtual hard disk which is set up to be the device's primary hard disk.
 A template usually represents a pre-installed operating system, which has been optimized to run inside ToMaTo.
 A disk image does not exist while the device is in state created. When a device is destroyed, its disk image will be deleted
