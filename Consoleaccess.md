@@ -4,12 +4,17 @@ ToMaTo offers access to the local console of running devices via [VNC](http://en
 
 ## Web client
 
-ToMaTo features an integrated VNC client that can be opened from the [[GraphicalEditor]] on the control panels of the devices. This VNC client is implemented as a Java applet and requires that a Java plugin is installed and enabled in the browser. You can check if your browser has Java enabled via [this link](http://www.java.com/en/download/testjava.jsp). Depending on your browser and its security settings a security dialog might pop up that has to be accepted before the Java applet is started. Since the Java applet is hosted by all ToMaTo host this dialog might appear multiple times for different devices.
+ToMaTo features integrated VNC clients that can be opened from the [[graphical editor|GraphicalEditor]] on the right-click menu of the devices.
 
+### NoVNC
+NoVNC is an HTML5/Javascript VNC client. If your browser supports this, you should use this as your web client.
+
+### Java Applet
+This VNC client is implemented as a Java applet and requires that a Java plugin is installed and enabled in the browser. You can check if your browser has Java enabled via [this link](http://www.java.com/en/download/testjava.jsp). Depending on your browser and its security settings a security dialog might pop up that has to be accepted before the Java applet is started. Since the Java applet is hosted by all ToMaTo host this dialog might appear multiple times for different devices.
 
 ## VNC clients
 
-Since VNC is an open protocol any VNC client can bu used to access the console. The needed connection details and login credentials can be viewed in the [[GraphicalEditor]] on the control panel of the device.
+Since VNC is an open protocol any VNC client can bu used to access the console. The needed connection details and login credentials can be viewed in the [[graphical editor|GraphicalEditor]] on the control panel of the device.
 
 
 ## RFB automation
