@@ -16,9 +16,9 @@ controlled by the central backend. The host hypervisor consists of a Linux opera
 The host component allows the central backend to conﬁgure and control these tools via SSH.
 
 ### Sites and Organizations
-For easier management, hosts are devided into *sites*. A site consists of multiple hosts which are on the same topological location.
+For easier management, hosts are devided into [[sites]]. A site consists of multiple hosts which are on the same topological location.
 
-Every site belongs to an organization. User permissions can be set so that a certain user may only configure the hosts and sites belonging to their organization.
+Every site belongs to an [[organization|Organizations]]. User permissions can be set so that a certain user may only configure the hosts and sites belonging to their organization.
 
 
 ## Backend
