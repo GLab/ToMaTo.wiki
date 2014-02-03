@@ -39,7 +39,7 @@ Before starting, you should get familiar with [[ToMaTo's architecture|Architectu
    * [[Hosts]]
  * [[Resources]]
    * [[Templates]]
-   * [[Profiles]]
+   * [[Performance Profiles|Profiles]]
  * [[User Accounts|UserAccounts]]
    * [[User Permissions|UserPermissions]]
 
