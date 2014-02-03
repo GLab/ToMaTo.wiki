@@ -43,3 +43,6 @@ The following rules apply for all OpenVZ templates:
  * Uninstall unneeded packages and disable unneeded services
 
 see [[OpenVzTemplateInstructions]] for detailed instructions
+
+## [[Executable Archives|ExecutableArchives]]
+The archive directory is always available at /mnt/nlXTP, even if the guest modules are not installed.
