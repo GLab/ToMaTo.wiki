@@ -9,7 +9,7 @@ The user manual covers topics of major interest for ToMaTo users.
     - [[The different device types|DeviceTypes]]
     - [[The different network types|NetworkTypes]]
 * Using the Topology
-    - [[Controlling the Topology|TopologyControl]]
+    - [[Interacting with the Topology|TopologyInteraction]]
     - [[Exchanging data with VMs|DataExchange]]
  * [[Link Emulation|LinkEmulation]]
  * [[Packet Capturing|PacketCapturing]]
