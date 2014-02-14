@@ -24,9 +24,16 @@ Each element in ToMaTo has a state that defines the condition the element is in 
 * **Prepared**: Elements in this state are present on a host but are not active. In general that means that one host has been assigned to that element and the disk image of the element exists on that host. This means that the element consumes disk space. The editor displays this state with the following state icon: [[images/prepared.png]].
 * **Started**: In this state the element is active and can be used by an experiment. This means that the element consumes CPU, memory, disk space and network bandwith resources. The editor displays this state with the following state icon: [[images/started.png]].
 
+In ToMaTo these states are present on the elements and not on the topology as a whole. That means that different elements of the same topology can be in different states. 
+
+Each element contains special actions to change its state. Also the topology contains smart actions that will bring all elements into certain states while obeying order restrictions.
 
 
 ### Attributes and actions
+
+Topologies, elements and connections have certain attributes and actions. Attributes are values that can be read and changed. Changing one attribute normally will not change other attributes and not change the state. Some of these attributes are read-only and some are only available or changeable in certain states. The editor will present all attributes of an element in its attribute window and allow the user to change them.
+
+Actions have much more wide-ranging effects that changing an attribute. All state changes are executed by calling actions. The editor will offer all available actions in the right-click menu of the elements.
 
 
 ## Differences to other networking testbeds
