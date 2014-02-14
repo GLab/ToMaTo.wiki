@@ -2,7 +2,9 @@
 ToMaTo supports different types of devices that can be mixed in a single topology.
 
 ## OpenVZ Device
+
 [[images/openvz32.png]]
+
 OpenVZ devices are light-weight virtual machines that translate kernel calls to kernel calls of the host kernel. OpenVZ offers complete usermode access to the virtual machines and a limited kernel-mode access. The kernel mode access allows to:
 
   * Manage networking hardware
