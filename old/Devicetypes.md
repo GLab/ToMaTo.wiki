@@ -54,8 +54,26 @@ The console access is realized as vnc connection to the graphics output. The con
 The hard-disk images are stored in the qcow2 format. When they are downloaded they can be run in Qemu. Disk images in the qcow2 format can be uploaded and run. For operating systems that have problems with hardware changes qemu should be configured to emulate the same hardware as in the testbed.
 
 
-## [[Programmable Device (Repy)|ProgrammableDevice]]
+## Programmable Device (Repy)
 Programmable devices are essentially scripts that can work with networking packages. These scripts can be written in a Python dialect called [[Repy]] and can read and write raw Ethernet packets to/from their network interfaces. Programmable devices are very light-weight as they are just small Python scripts.
+
+Repy is a turing-complete subset of Python that allows to run in a sandboxed environment.
+ToMaTo adds the following functionality to Repy:
+
+ * Reading raw packets from networking devices
+ * Writing raw packets to networking devices
+ * Listing networking devices and information retrieval
+ * Encoding and decoding byte structures using the [struct library](http://docs.python.org/library/struct.html)
+
+### Emulated Virtual Hardware
+The only virtual hardware of Programmable Devices are their networking devices. These devices can handle Ethernet packets up to 1514 Bytes.
+
+### Console
+For Programmable Devices, the console only displays the output of the script but does not allow any input.
+
+### Images
+The Repy scripts of the device can be uploaded and downloaded as images. A quick sanity check will be performed before the upload.
+
 
 ## Choice of device type
 On the first look KVM seems to be the better choice as it allows more operating systems and does not limit operating system functionality. OpenVZ though, is a very light-weight solution that gives quick access to linux machines and is mucch easier to handle than KVM. (E.g. OpenVZ allows users to configure that root password or the IP addresses of the interfaces.). Additionally, KVM consumes a lot of resources on the testbed, so it should be avoided if it is not necessary.
