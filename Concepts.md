@@ -21,8 +21,8 @@ Each element can have at most one connection. Most elements use child elements (
 ### States and state changes
 Each element in ToMaTo has a state that defines the condition the element is in and what users can do with it. Most elements (especially all virtual machine based elements) follow a 3-step state system:
 * **Created**: This is the most basic state where the element is known to ToMaTo but not present on any of the hosts. The editor displays this state with an empty state icon.
-* **Prepared**: Elements in this state are present on a host but are not active. In general that means that one host has been assigned to that element and the disk image of the element exists on that host. This means that the element consumes disk space. The editor displays this state with the following state icon: [[img/prepared.png]].
-* **Started**: In this state the element is active and can be used by an experiment. This means that the element consumes CPU, memory, disk space and network bandwith resources. The editor displays this state with the following state icon: [[img/started.png]].
+* **Prepared**: Elements in this state are present on a host but are not active. In general that means that one host has been assigned to that element and the disk image of the element exists on that host. This means that the element consumes disk space. The editor displays this state with the following state icon: [[images/prepared.png]].
+* **Started**: In this state the element is active and can be used by an experiment. This means that the element consumes CPU, memory, disk space and network bandwith resources. The editor displays this state with the following state icon: [[images/started.png]].
 
 
 
