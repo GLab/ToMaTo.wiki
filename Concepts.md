@@ -1,17 +1,30 @@
 # Concepts & Terminology
 
 ## The topology
-
 The topology is the central abstraction of ToMaTo. Topologies can contain virtual machines and network elements as well as connections between these elements.
 
 [[images/example1.png]]
 
 
 ### Elements
+There are different types of elements: [[various virtual machine types|DeviceTypes]] and [[network types|NetworkTypes]].
+
+Some of these element types can even have other elements as child elements. E.g. network interfaces are child elements of virtual machines. Most of the time users do not have to care about this details as child elements will automatically be created and removed as needed most of the time.
+
 
 ### Connections
+Connections can be created between exactly two elements. To connect more than two elements, additional virtual network elements (e.g. virtual switches) have to be used.
+
+Each element can have at most one connection. Most elements use child elements (e.g. network interfaces, switch ports) to have multiple connections, one per child element. The graphical editor automatically creates and removes child elements as needed to connect their parents.
+
 
 ### States and state changes
+Each element in ToMaTo has a state that defines the condition the element is in and what users can do with it. Most elements (especially all virtual machine based elements) follow a 3-step state system:
+* **Created**: This is the most basic state where the element is known to ToMaTo but not present on any of the hosts. The editor displays this state with an empty state icon.
+* **Prepared**: Elements in this state are present on a host but are not active. In general that means that one host has been assigned to that element and the disk image of the element exists on that host. This means that the element consumes disk space. The editor displays this state with the following state icon: [[img/prepared.png]].
+* **Started**: In this state the element is active and can be used by an experiment. This means that the element consumes CPU, memory, disk space and network bandwith resources. The editor displays this state with the following state icon: [[img/started.png]].
+
+
 
 ### Attributes and actions
 
