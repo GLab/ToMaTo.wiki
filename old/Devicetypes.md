@@ -1,7 +1,7 @@
 # Device Types
 ToMaTo supports different types of devices that can be mixed in a single topology.
 
-## OpenVZ Device
+## [[images/openvz32.png]] OpenVZ Device
 OpenVZ devices are light-weight virtual machines that translate kernel calls to kernel calls of the host kernel. OpenVZ offers complete usermode access to the virtual machines and a limited kernel-mode access. The kernel mode access allows to:
 
   * Manage networking hardware
@@ -24,7 +24,7 @@ The console access is realized as a shell inside the virtual machine. The access
 The root file-system is stored in a folder on the host machine. The file-system can be download and uploaded as a tar archive compressed with gzip (.tgz or .tar.gz). When extracting or creating such an image keep in mind that file ownership can only be set properly if the user has root permissions and all the users and groups in the image exist. When this is not done properly the resulting compressed archive will not be bootable.
 
 
-## KVM Device
+## [[images/kvm32.png]] KVM Device
 KVM devices are heavy-weight virtual machines that emulate a whole computer with generic hardware. Most things that are possible on physical computers is also possible on KVM. Most operating systems run on KVM. 
 
 ### Limitations
@@ -54,7 +54,7 @@ The console access is realized as vnc connection to the graphics output. The con
 The hard-disk images are stored in the qcow2 format. When they are downloaded they can be run in Qemu. Disk images in the qcow2 format can be uploaded and run. For operating systems that have problems with hardware changes qemu should be configured to emulate the same hardware as in the testbed.
 
 
-## Programmable Device (Repy)
+## [[images/repy32.png]] Programmable Device (Repy)
 Programmable devices are essentially scripts that can work with networking packages. These scripts can be written in a Python dialect called [[Repy]] and can read and write raw Ethernet packets to/from their network interfaces. Programmable devices are very light-weight as they are just small Python scripts.
 
 Repy is a turing-complete subset of Python that allows to run in a sandboxed environment.
