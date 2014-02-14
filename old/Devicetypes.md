@@ -1,25 +1,58 @@
 # Device Types
-Since version 2.1 ToMaTo supports three types of [[devices]]: Programmable (_Repy_) Devices, KVM and OpenVZ virtual machines.
+ToMaTo supports different types of devices that can be mixed in a single topology.
 
-## [[OpenVZ Device|OpenVZDevice]]
+## OpenVZ Device
 OpenVZ devices are light-weight virtual machines that translate kernel calls to kernel calls of the host kernel. OpenVZ offers complete usermode access to the virtual machines and a limited kernel-mode access. The kernel mode access allows to:
 
   * Manage networking hardware
   * Use raw sockets
-Common problems with OpenVZ stem from these limitations:
 
+### Limitations
   * Only Linux
   * No kernel modules
   * No kernel changes
   * No NFS mounting
-  * No graphical hardware, and thus no desktop environent possible
+  * No graphical hardware, and thus no desktop environment possible
 
-## [[KVM Device|KVMDevice]]
-KVM devices are heavy-weight virtual machines that emulate a whole computer with generic hardware. Most things that are possible on physical computers is also possible on KVM. Most operating systems run on KVM. Known limitations include:
+### Console
+The console access is realized as a shell inside the virtual machine. The access is comparable to an ssh session. Multiple concurrent windows will show the same console but when all windows showing the console are closed the console will be terminated and the next window will show a new clean console. This has several implications:
+* The console does not require any login. This does not mean that the system is insecure, the ssh server will prompt for a login as normal.
+* The console is text-based, so no graphical programs can be executed.
+* The meaning of pressed keys depends on the keyboard layout of the real keyboard of the user.
 
+### Images
+The root file-system is stored in a folder on the host machine. The file-system can be download and uploaded as a tar archive compressed with gzip (.tgz or .tar.gz). When extracting or creating such an image keep in mind that file ownership can only be set properly if the user has root permissions and all the users and groups in the image exist. When this is not done properly the resulting compressed archive will not be bootable.
+
+
+## KVM Device
+KVM devices are heavy-weight virtual machines that emulate a whole computer with generic hardware. Most things that are possible on physical computers is also possible on KVM. Most operating systems run on KVM. 
+
+### Limitations
   * Virtualization solutions might not work. Since the virtual machine itself is virtualized it does not expose the AMD-V/VT-x processor features to the guest operating system.
   * The hardware clock runs on GMT time zone. This will be a problem with Microsoft operating systems since they assume the hardware clock to be local time.
   * Timer precision will not be as high as on real hardware since the virtual machine's process is scheduled by the host system.
+
+### Emulated Hardware
+* Processor and RAM depending on the performance profile
+* One hard-disk connected to the first IDE as master
+* Intel motherboard
+* Cirrus Logic GD5446 Video card
+* Intel E1000 network cards
+* PS/2 mouse and keyboard (german layout)
+* Additionally a USB tablet input device (for absolute mouse positioning)
+
+The emulated environment is the same as in KVM run with: ```kvm -cpu kvm64 -usbdevice tablet -smp sockets=1,cores=1 -nodefaults -vga cirrus -tdf -k de -enable-kvm  -net nic,model=e1000 ...```
+
+### Console
+The console access is realized as vnc connection to the graphics output. The console will show exactly the output of the graphics card of the virtual machine. Keyboard or mouse events will be sent to the server via its emulated keyboad and mouse devices. This has several implications:
+* The console is not text-based even if a text-based console is displayed.
+* Multiple console windows will show the same console.
+* The meaning of pressed keys depends on the keyboard layout configured for the emulated virtual keyboard in the virtual machine, not on the real keyboard of the user.
+* Closing the console is the same as disconnecting the monitor cable from a computer (emulated keyboard and mouse are not disconnected)
+
+### Images
+The hard-disk images are stored in the qcow2 format. When they are downloaded they can be run in Qemu. Disk images in the qcow2 format can be uploaded and run. For operating systems that have problems with hardware changes qemu should be configured to emulate the same hardware as in the testbed.
+
 
 ## [[Programmable Device (Repy)|ProgrammableDevice]]
 Programmable devices are essentially scripts that can work with networking packages. These scripts can be written in a Python dialect called [[Repy]] and can read and write raw Ethernet packets to/from their network interfaces. Programmable devices are very light-weight as they are just small Python scripts.
