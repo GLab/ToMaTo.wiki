@@ -1,5 +1,5 @@
 # Concepts & Terminology
-.
+
 ## The topology
 The topology is the central abstraction of ToMaTo. Topologies can contain virtual machines and network elements as well as connections between these elements.
 
