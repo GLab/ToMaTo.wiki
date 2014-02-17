@@ -13,7 +13,7 @@ Fixed positions will disallow any element movement. This will help prevent accid
 
 
 ## Colorify segments
-The option colorify segments will when activated display the links in colors. Links in the same network segment (layer 2 network) will get the same colors to make it easier to identify network segments.
+The option colorify segments will when activated display the links in colors. Links in the same network segment (layer 2 network) will get the same colors to make it easier to identify network segments. Network segments consisting only of one link will be displayed in black as normal.
 
 Switches and external networks do not seperate network segments while other elements like virtual machines do by default. This setting can be changed in the attribute window of the virtual machine ("Segment seperation"). Note that this setting will only help the display and does not change the actual forwarding behavior.
 
