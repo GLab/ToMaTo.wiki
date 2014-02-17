@@ -45,7 +45,7 @@ The administrator manual covers topics of major interest for ToMaTo administrato
 The developer manual covers topics of major interest for ToMaTo developers.
 
  * [[ToMaTo's architecture|Architecture]]
- * [[ApiDocumentation]]
+ * [ApiDocumentation](http://tomato.readthedocs.org/en/latest/backend/tomato/api/)
  * [[Setting up a local test environment|TestEnvironment]]
  * [[Template Creation|TemplateCreation]]
 
