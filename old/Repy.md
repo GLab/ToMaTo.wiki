@@ -70,4 +70,4 @@ It is an error if the device does not exist.
 The [struct library](http://docs.python.org/library/struct.html) is available via `struct` (no import needed). This library can be used to encode and decode binary data structures.
 
 ## ToMaTo library
-The [tomato library](http://github.com/dswd/ToMaTo/tree/master/repy/tomatolib) contains implementations of protocols and nodes. This library is extensible, so please feel free to [[contribute]].
+The [tomato library](http://github.com/dswd/ToMaTo/tree/master/repy/tomatolib) contains implementations of protocols and nodes. This library is extensible, so please feel free to contribute any code you have written.
