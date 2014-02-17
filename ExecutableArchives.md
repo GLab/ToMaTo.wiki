@@ -12,8 +12,12 @@ If the device is in state prepared at the time of uploading, the auto-execution 
 ###Custom status
 Additionally, the start script (or any other program) can set a *custom status* which can also be read at any time by ToMaTo clients. This can serve as a one-way communication from your device to a topology control program or to show it in the web frontend.
 
+###Status update interval
+In order to save resources, element information is cached by the backend. This affects the age of the information.
+When an archive has been uploaded, the information will be updated frequently (i.e., every second). As time passes, this update interval will become slower. The information is never older than 1/20 of the time which passed since the last device start or archive upload.
+
 ##The start script
-The start script should start with a shebang. It has the following environment variables:
+The start script should start with a shebang, so that it can be executed directly. It has the following environment variables:
 * **$nlxtp_dir** or **$archive_dir** - the path to the archive directory.
 * **$archive_version** - the version of the guest modules
 * **archive_setstatus** - a command which can be used to set the custom status (for bash scripts)
