@@ -2,9 +2,9 @@
 
 Link emulation is an important feature for some experiments. Link emulation means that conditions of real networks and their effects on traffic are emulated in an environment with different conditions.
 
-ToMaTo supports an extended set of link characteristics based on the tc/netem capabilities. With ToMaTo, users can add _packet loss_, _packet duplication_, _packet corruption_, _delay_, and _bandwith limitation_ to existing connections. These conditions are applied to the data that flows over the connection additionally to the conditions that it already possesses. The conditions can be set separately on each direction of a conection. The emulated conditions can be changed any time (even on running connectors) in the [[GraphicalEditor]] (configure a connection).
+ToMaTo supports an extended set of link characteristics based on the tc/netem capabilities. With ToMaTo, users can add _packet loss_, _packet duplication_, _packet corruption_, _delay_, and _bandwith limitation_ to existing connections. These conditions are applied to the data that flows over the connection additionally to the conditions that it already possesses. The conditions can be set separately on each direction of a conection. The emulated conditions can be changed any time (even on running connectors) in the editor (in the attribute windows of connections).
 
-Link emulation cannot be done on connections between an external network and a target element. If you need link emulation on such a connection, place a switch between them and enable link emulation on the connection between the target element and the switch
+Link emulation cannot be done on connections between an external network and a target element. If you need link emulation on such a connection, place a switch between them and enable link emulation on the connection between the target element and the switch.
 
 
 ## Mode of operation
@@ -30,7 +30,6 @@ Due to technical restrictions changes to the link emulation settings can only be
 
 Because of this two-step process there is a short gap between these steps where only the bandwidth is enforced but the delay, loss, etc. are not applied and the link has perfect properties. In most cases this gap is too short to be noticeable but sometimes, depending on load, scheduling can result in the gap length rising to about 10ms (The length of a scheduler time slice).
 
-![Link Emulation](images/editor/link_emulation.png)
 
 ## Bandwidth limitations
 
@@ -67,17 +66,16 @@ The _paretonormal_ distribution is a mixture of both distributions with 75% pare
 
 Note that only the uniform distribution guarantees that the per packet delay will be in [delay-jitter .. delay+jitter] and that the median of the pareto distribution is lower than the configured delay
 
-![Different delay distributions with delay=50ms and jitter=10ms](images/distr.png)
-
-_Different delay distributions with delay=50ms and jitter=10ms_
 
 ## Packet loss
 
 Packet loss in ToMaTo in applied as a per-packet probability. This means that for a 20% loss ratio there is no guarantee that one of 5 packets gets lost or that at most one of two packets gets lost. It might take a lot of packets until the number of lost packages is somewhere near to 20%. Packet loss is configured in percent, thus 20% is represented as 20 (not 0.2).
 
+
 ### Loss correlation
 
 Packet loss can optionally be correlated. That means that the loss probability of a packet depends on the loss probability of the packet before. The loss correlation is configured in percent like the loss probability.
+
 
 ## Packet duplication
 
@@ -85,11 +83,13 @@ If a packet duplication probability is configured, packets are duplicated with t
 
 Note that since the packets first pass the duplication and then the rate limiting duplicated packets count twice on the bandwidth usage.
 
+
 ## Packet corruption
 
 If a packet corruption probability is configured, packets are corrupted with that probability. That means that a bit at a random position in the packet is flipped. Corruption will flip at most one bit in a packet.
 
 Note that in most cases checksums of the underlying layers prevent corrupted packets to be seen on higher layers.
+
 
 ## Physical link statistics
 
