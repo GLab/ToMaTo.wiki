@@ -1,5 +1,3 @@
-# Interacting with the Topology
-
 There are several ways to interact with virtual machines in a topology.
 
 ## VM Console (VNC)
