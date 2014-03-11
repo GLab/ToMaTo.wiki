@@ -19,7 +19,7 @@ The user manual covers topics of major interest for ToMaTo users.
 
 * [[Editor Settings|EditorSettings]]
 * [[Performance Profiles|Profiles]]
-* [[Scripted elements (Repy)|Repy]]
+* [[Restricted Python Language (Repy)|Repy]]
 * [[Executable Archives|ExecutableArchives]]
 * [[VPN access|VpnAccess]]
 * [[Collaboration with other users|TopologyPermissions]]
