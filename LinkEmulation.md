@@ -2,7 +2,7 @@
 
 Link emulation is an important feature for some experiments. Link emulation means that conditions of real networks and their effects on traffic are emulated in an environment with different conditions.
 
-ToMaTo supports an extended set of link characteristics based on the tc/netem capabilities. With ToMaTo, users can add _packet loss_, _packet duplication_, _packet corruption_, _delay_, and _bandwith limitation_ to existing connections. These conditions are applied to the data that flows over the connection additionally to the conditions that it already possesses. The conditions can be set separately on each direction of a conection. The emulated conditions can be changed any time (even on running connectors) in the [[GraphicalEditor]] (configure a connection).
+ToMaTo supports an extended set of link characteristics based on the tc/netem capabilities. With ToMaTo, users can add _packet loss_, _packet duplication_, _packet corruption_, _delay_, and _bandwith limitation_ to existing connections. These conditions are applied to the data that flows over the connection additionally to the conditions that it already possesses. The conditions can be set separately on each direction of a conection. The emulated conditions can be changed any time (even on running connectors) in the editor.
 
 Link emulation cannot be done on connections between an external network and a target element. If you need link emulation on such a connection, place a switch between them and enable link emulation on the connection between the target element and the switch
 
@@ -29,8 +29,6 @@ The netem buffer is sized so that enough packets of an average size of 250 bytes
 Due to technical restrictions changes to the link emulation settings can only be applied in two steps: First the token bucket filter is changed to apply the new bandwidth settings, which results in the Netem queue being temporarily removed. After this the Netem queue that does all the other link emulation is reestablished.
 
 Because of this two-step process there is a short gap between these steps where only the bandwidth is enforced but the delay, loss, etc. are not applied and the link has perfect properties. In most cases this gap is too short to be noticeable but sometimes, depending on load, scheduling can result in the gap length rising to about 10ms (The length of a scheduler time slice).
-
-![Link Emulation](images/editor/link_emulation.png)
 
 ## Bandwidth limitations
 
@@ -66,10 +64,6 @@ The _pareto_ distribution follows a power law where most of the delays are a lit
 The _paretonormal_ distribution is a mixture of both distributions with 75% pareto and 25% normal distribution.
 
 Note that only the uniform distribution guarantees that the per packet delay will be in [delay-jitter .. delay+jitter] and that the median of the pareto distribution is lower than the configured delay
-
-![Different delay distributions with delay=50ms and jitter=10ms](images/distr.png)
-
-_Different delay distributions with delay=50ms and jitter=10ms_
 
 ## Packet loss
 

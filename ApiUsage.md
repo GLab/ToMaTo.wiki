@@ -16,4 +16,4 @@ usage: tomato.py [-h] --hostname HOSTNAME [--port PORT] [--ssl]
 The German-Lab ToMaTo API server runs on tomato.german-lab.de on port 8000 and uses SSL so the call should be `tomato.py --hostname master.tomato-lab.org --port 8001 --ssl`
 
 ## API documentation
-Good examples how to use the API can be obtained from the [test cases](../tree/master/cli/tests). More information about the API can be found in the [[APIDocumentation]].
+Good examples how to use the API can be obtained from the [test cases](../tree/master/cli/tests). More information about the API can be found in the [APIDocumentation](http://tomato.readthedocs.org/en/latest/backend/tomato/api/).

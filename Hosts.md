@@ -1,1 +1,0 @@
-A host is a server with the purpose of emulating [[testbed devices|Devices]] and [[connections]].

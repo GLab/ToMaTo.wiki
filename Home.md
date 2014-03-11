@@ -1,50 +1,59 @@
 # ToMaTo - Topology Management Tool
-The Topology Management Tool (ToMaTo) is a networking testbed, giving researchers the possibility to design and use virtual networking topologies consisting of devices and connectors. ToMaTo utilizes Proxmox virtualization technology (OpenVZ and KVM), Tinc, VPN, and Dummynet link emulation to organize virtual machines in virtual topologies.
+The Topology Management Tool (ToMaTo) is a networking testbed, giving its users the possibility to design and use virtual networking topologies. ToMaTo utilizes various virtualization technologies, virtual networks and link emulation to realize virtual topologies.
 
 ## User Manual
 The user manual covers topics of major interest for ToMaTo users.
 
+* [[Concepts of ToMaTo|Concepts]]
+* [[Designing Topologies|TopologyDesign]]
+    - [[The different device types|DeviceTypes]]
+    - [[The different network types|NetworkTypes]]
+* Using the Topology
+    - [[Interacting with the Topology|TopologyInteraction]]
+    - [[Exchanging data with VMs|DataExchange]]
+ * [[Link Emulation|LinkEmulation]]
+ * [[Packet Capturing|PacketCapturing]]
+ * [[Topology import/export|ImportExport]]
 
- * [[Topology Terminology|TopologyTerminology]]
- * The [[Graphical Editor|GraphicalEditor]]
- * [[Devices]]
-   * [[Device Types|DeviceTypes]]
-     * [[OpenVZ|OpenVZDevice]]
-     * [[KVM|KVMDevice]]
-     * [[Programmable Device (Repy)|ProgrammableDevice]]
-   * [[Console Access|Consoleaccess]]
-   * [[Templates]]
-   * [[Executable Archives|ExecutableArchives]]
- * [[Connections]]
-   * [[Link Emulation|LinkEmulation]]
-   * [[Packet Capturing|PacketCapturing]]
- * Features
-   * [[Collaboration|TopologyPermissions]]
- * [[API Usage|APIUsage]]
+### Advanced topics
+
+* [[Editor Settings|EditorSettings]]
+* [[Performance Profiles|Profiles]]
+* [Restricted Python Language (Repy)](http://tomato.readthedocs.org/en/latest/docs/repy/)
+* [[Executable Archives|ExecutableArchives]]
+* [[VPN access|VpnAccess]]
+* [[Collaboration with other users|TopologyPermissions]]
+* [[Using the API|ApiUsage]]
+ 
+
+## Administrator & PI Manual
+The administrator manual covers topics of major interest for ToMaTo administrators.
+
+### For PIs
+
+* [[Organization/Site management|OrganizationSiteManagement]]
+* [[User management|UserManagement]]
+
+
+### For Host Administrators
+
+* [Host installation](http://tomato.readthedocs.org/en/latest/hostmanager/tomato/installation/)
+* [[Host management|HostManagement]]
+* [[External network management|ExternalNetworkManagement]]
+
+
+## Developer Manual
+The developer manual covers topics of major interest for ToMaTo developers.
+
+ * [[ToMaTo's architecture|Architecture]]
+ * [API Documentation](http://tomato.readthedocs.org/en/latest/backend/tomato/api/)
+ * [[Setting up a local test environment|TestEnvironment]]
+ * [Template Creation](http://tomato.readthedocs.org/en/latest/docs/templates/)
+
+## Other topics
 
 * Evaluation
   * [[SpeedTest]]
   * [[EmulationTest]]
 
-## Administrator Manual
-The administrator manual covers topics of major interest for ToMaTo administrators.
-
- * [[ToMaTo's architecture|Architecture]]
- * [Installation of ToMaTo components](http://tomato.readthedocs.org/en/latest/)
-
-###Configuration of ToMaTo
- * [[Organizations]]
-   * [[Sites]]
-   * [[Hosts]]
- * [[Resources]]
-   * [[Templates]]
-   * [[Performance Profiles|Profiles]]
- * [[User Accounts|UserAccounts]]
-   * [[User Permissions|UserPermissions]]
-
-## Developer Manual
-The developer manual covers topics of major interest for ToMaTo developers.
-
- * [[APIDocumentation]]
- * How to set up a local [[TestEnvironment]]
- * [[License]] information
+* [[License]] information
