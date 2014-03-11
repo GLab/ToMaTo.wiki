@@ -20,3 +20,10 @@ Whenever something on a host goes wrong, an error dump is written to `/var/log/t
 Lots of error dumps could mean that there is a problem with the host that ToMaTo does not detect otherwise or that there is a problem in the ToMaTo code which just happens to show itself on that particular host.
 
 The contents of the error dumps can help to identify whether the problem is on the host or in the code. Please send these dumps to the developers (devs@tomato-lab.org, in a zip-file or so). When the problem is fixed, the dump files can be removed from the folder.
+
+## More uncommon host errors
+
+### Last query took very long
+This error is a sign that something goes wrong on the host. If this error appears alone without other errors it could be that there are problems that are not covered by other tests.
+
+If the query time is constantly about 5 seconds, this is a sign that the primary DNS server is not responding.
