@@ -174,3 +174,9 @@
           ovs-vsctl set-controller br0 ptcp:6633
         fi
         EOF
+        filetool.sh -b
+        halt
+
+1. Compress the image
+
+        $> qemu-img convert -c -O qcow2 openvswitch.qcow2 openvswitch-compressed.qcow2
