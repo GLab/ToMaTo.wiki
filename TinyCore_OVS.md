@@ -56,18 +56,18 @@
         KVM:$> vi openvswitch.tcz.info
   * Put in the following information:
 
-        Title:          openvswitch.tcz
-        Description:    openvswitch
-        Version:        1.9.3
-        Author:         Many
-        Original-site:  http://www.openvswitch.org
-        Copying-policy: Apache 2.0
-        Size:           ----
-        Extension_by:   [NAME]
-        Comments:       Built for TC 5.2
-        Change-log:     [leave]
-        Current:        [leave]
+          Title:          openvswitch.tcz
+          Description:    openvswitch
+          Version:        1.9.3
+          Author:         Many
+          Original-site:  http://www.openvswitch.org
+          Copying-policy: Apache 2.0
+          Size:           ----
+          Extension_by:   [NAME]
+          Comments:       Built for TC 5.2
+          Change-log:     [leave]
+          Current:        [leave]
 
-
+  * Create the extension
         
-        KVM:$> tcz-pack openvswitch
+          KVM:$> tcz-pack openvswitch
