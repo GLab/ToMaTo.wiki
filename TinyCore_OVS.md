@@ -9,7 +9,6 @@
 3. Boot TinyCore
 
         $> kvm -hda tinycore.qcow2 -cdrom CorePlus-current.iso -boot d -m 200
-
   * Select default boot mode
 
 4. Install TinyCore
