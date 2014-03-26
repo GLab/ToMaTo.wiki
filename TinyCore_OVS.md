@@ -48,7 +48,7 @@
   
 8. Pack OpenVSwitch extension
 
-        KVM:$> cd /root; sudo su
+        KVM:$> cd /root; sudo su tc
         KVM:$> tce-load -wi squashfs-tools-4.x
         KVM:$> wget http://tcztools.googlecode.com/hg/tcztools.tcz
         KVM:$> tce-load -i tcztools
