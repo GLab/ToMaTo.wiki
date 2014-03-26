@@ -21,7 +21,6 @@
   
 5. Boot installed system
 
-        $> mkdir -p floppy
         $> kvm -hda tinycore.qcow2 -m 1000
   
 6. Prepare build environment
@@ -71,3 +70,29 @@
         KVM:$> cd /root; sudo su tc
         KVM:$> tce-load -wi dropbear
         KVM:$> scp openvswitch.tcz* /mnt/sda1/tce/optional/openvswitch.tcz* USER@HOST:PATH
+
+10. Create a new qcow2 image
+
+        $> qemu-img create -f qcow2 openvswitch.qcow2 100M
+
+11. Boot TinyCore
+
+        $> kvm -hda openvswitch.qcow2 -cdrom CorePlus-current.iso -boot d -m 200
+  * Select default boot mode
+
+12. Install TinyCore
+  * Select installer from bottom menu
+  * 1st screen: "Frugal", "Whole disk", "sda"
+  * 2nd screen: "ext4"
+  * 3rd screen: "kmap=qwertz/de-latin1-nodeadkeys superuser"
+  * 4th screen: "Core only", "Non-US keyboard layout support"
+  * Shutdown TinyCore after installation
+
+13. Boot installed system
+
+        $> kvm -hda openvswitch.qcow2 -m 100
+  
+14. Install some usefull packets
+
+        KVM:$> cd /root; sudo su tc
+        KVM:$> tce-load -wi nano dropear openssl-1.0.0 net-tools
