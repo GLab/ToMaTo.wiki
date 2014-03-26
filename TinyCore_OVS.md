@@ -2,16 +2,16 @@
 
         $> wget http://distro.ibiblio.org/tinycorelinux/5.x/x86/release/CorePlus-current.iso
 
-2. Create an empty qcow2 drive
+1. Create an empty qcow2 drive
 
         $> qemu-img create -f qcow2 tinycore.qcow2 10G
   
-3. Boot TinyCore
+1. Boot TinyCore
 
         $> kvm -hda tinycore.qcow2 -cdrom CorePlus-current.iso -boot d -m 200
   * Select default boot mode
 
-4. Install TinyCore
+1. Install TinyCore
   * Select installer from bottom menu
   * 1st screen: "Frugal", "Whole disk", "sda"
   * 2nd screen: "ext4"
@@ -19,17 +19,17 @@
   * 4th screen: "Core only", "Non-US keyboard layout support"
   * Shutdown TinyCore after installation
   
-5. Boot installed system
+1. Boot installed system
 
         $> kvm -hda tinycore.qcow2 -m 1000
   
-6. Prepare build environment
+1. Prepare build environment
 
         KVM:$> cd /root; sudo su tc
         KVM:$> tce-load -wi compiletc perl5 autoconf automake openssl-1.0.0-dev linux-kernel-sources-env
         KVM:$> linux-kernel-sources-env.sh
 
-7. Build OpenVSwitch
+1. Build OpenVSwitch extension
 
         KVM:$> cd /root; sudo su tc
         KVM:$> wget http://openvswitch.org/releases/openvswitch-1.9.3.tar.gz
@@ -44,13 +44,11 @@
         KVM:$> cd /root/openvswitch
         KVM:$> mkdir -p lib/modules/`uname -r`/extra/
         KVM:$> cp -a /lib/modules/`uname -r`/extra/*.ko lib/modules/`uname -r`/extra/
-  
-8. Pack OpenVSwitch extension
-
-        KVM:$> cd /root; sudo su tc
+        KVM:$> cd /root
         KVM:$> tce-load -wi squashfs-tools-4.x
         KVM:$> wget http://tcztools.googlecode.com/hg/tcztools.tcz
         KVM:$> tce-load -i tcztools
+        KVM:$> cd /root; sudo su
         KVM:$> echo /mnt/sda1/tce > /opt/.tce_dir
         KVM:$> cat > openvswitch.tcz.info <<EOF
         Title:          openvswitch.tcz
@@ -62,25 +60,72 @@
         Size:           ----
         Extension_by:   [NAME]
         Comments:       Built for TC 5.2
-        Change-log:     [leave]
-        Current:        [leave]
         EOF
-        KVM:$> cd /root; sudo su
         KVM:$> tcz-pack openvswitch
         KVM:$> cd /root; sudo su tc
         KVM:$> tce-load -wi dropbear
         KVM:$> scp openvswitch.tcz* /mnt/sda1/tce/optional/openvswitch.tcz* USER@HOST:PATH
 
-10. Create a new qcow2 image
+1. Build bridge-utils extension
+
+        KVM:$> cd /root; sudo su tc
+        KVM:$> wget http://sourceforge.net/projects/bridge/files/bridge/bridge-utils-1.5.tar.gz
+        KVM:$> tar-xzvf bridge-utils-1.5.tar.gz
+        KVM:$> cd bridge-utils-1.5
+        KVM:$> sed -i 's/<linux\/if.h>/<linux\/if.h>\n#include <linux\/in6.h>/g' libbridge/libbridge.h
+        KVM:$> autoconf
+        KVM:$> ./configure
+        KVM:$> make
+        KVM:$> mkdir -p /root/bridge-utils
+        KVM:$> make DESTDIR=/root/bridge-utils install
+        KVM:$> cd /root
+        KVM:$> cat > bridge-utils.tcz.info <<EOF
+        Title:          bridge-utils.tcz
+        Description:    bridge-utils
+        Version:        1.5
+        Author:         Many
+        Original-site:  http://sourceforge.net/projects/bridge
+        Copying-policy: GPL 2.0
+        Size:           ----
+        Extension_by:   [NAME]
+        EOF
+        KVM:$> tcz-pack bridge-utils
+        KVM:$> scp bridge-utils.tcz* /mnt/sda1/tce/optional/bridge-utils.tcz* USER@HOST:PATH
+
+1. Build tunctl extension
+
+        KVM:$> cd /root; sudo su tc
+        KVM:$> wget http://downloads.sourceforge.net/project/tunctl/tunctl/1.5/tunctl-1.5.tar.gz
+        KVM:$> tar-xzvf tunctl-1.5.tar.gz
+        KVM:$> cd tunctl-1.5
+        KVM:$> touch tunctl.8
+        KVM:$> make
+        KVM:$> mkdir -p /root/tunctl
+        KVM:$> make DESTDIR=/root/tunctl install
+        KVM:$> cd /root
+        KVM:$> cat > tunctl.tcz.info <<EOF
+        Title:          tunctl.tcz
+        Description:    tunctl
+        Version:        1.5
+        Author:         Many
+        Original-site:  http://sourceforge.net/projects/tunctl
+        Copying-policy: GPL 2.0
+        Size:           ----
+        Extension_by:   [NAME]
+        EOF
+        KVM:$> tcz-pack tunctl
+        KVM:$> scp tunctl.tcz* /mnt/sda1/tce/optional/tunctl.tcz* USER@HOST:PATH
+
+1. Create a new qcow2 image
 
         $> qemu-img create -f qcow2 openvswitch.qcow2 100M
 
-11. Boot TinyCore
+1. Boot TinyCore
 
         $> kvm -hda openvswitch.qcow2 -cdrom CorePlus-current.iso -boot d -m 200
   * Select default boot mode
 
-12. Install TinyCore
+1. Install TinyCore
   * Select installer from bottom menu
   * 1st screen: "Frugal", "Whole disk", "sda"
   * 2nd screen: "ext4"
@@ -88,11 +133,11 @@
   * 4th screen: "Core only", "Non-US keyboard layout support"
   * Shutdown TinyCore after installation
 
-13. Boot installed system
+1. Boot installed system
 
         $> kvm -hda openvswitch.qcow2 -m 100
   
-14. Install some usefull packets
+1. Install some usefull packets
 
         KVM:$> cd /root; sudo su tc
         KVM:$> tce-load -wi nano dropear openssl-1.0.0 net-tools
