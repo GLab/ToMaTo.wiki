@@ -142,3 +142,8 @@
         KVM:$> cd /root; sudo su tc
         KVM:$> tce-load -wi nano dropear openssl-1.0.0 net-tools
         KVM:$> scp USER@HOST:PATH/{openvswitch,bridge-utils,tunctl}.tcz* /mnt/sda1/tce/optional
+        KVM:$> echo >> /mnt/sda1/tce/onboot.lst <<EOF
+        tunctl.tcz
+        bridge-utils.tcz
+        openvswitch.tcz
+        EOF
