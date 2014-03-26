@@ -22,7 +22,7 @@
 5. Boot installed system
 
         $> mkdir -p floppy
-        $> kvm -hda tinycore.qcow2 -m 1000 -fda fat:rw:floppy
+        $> kvm -hda tinycore.qcow2 -m 1000
   
 6. Prepare build environment
 
@@ -70,4 +70,11 @@
 
   * Create the extension
         
+          KVM:$> cd /root; sudo su
           KVM:$> tcz-pack openvswitch
+
+  * Download the extension
+
+          KVM:$> cd /root; sudo su tc
+          KVM:$> tce-load -wi dropbear
+          KVM:$> scp openvswitch.tcz* /mnt/sda1/tce/optional/openvswitch.tcz* USER@HOST:PATH
