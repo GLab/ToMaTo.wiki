@@ -41,8 +41,7 @@
         KVM:$> make
         KVM:$> mkdir /root/openvswitch
         KVM:$> make DESTDIR=/root/openvswitch PREFIX=/ install
-        KVM:$> sudo su
-        KVM:$> make modules_install
+        KVM:$> sudo make modules_install
         KVM:$> cd /root/openvswitch
         KVM:$> mkdir -p lib/modules/`uname -r`/extra/
         KVM:$> cp -a /lib/modules/`uname -r`/extra/*.ko lib/modules/`uname -r`/extra/
