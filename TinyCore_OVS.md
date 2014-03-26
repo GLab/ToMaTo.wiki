@@ -166,10 +166,10 @@
         sysctl -w net.ipv4.ip_forward=1
         sysctl -w net.ipv6.conf.all.forwarding=1
         if ! $(ovs-vsctl list-br | fgrep br0 >/dev/null); then
-	  ovs-vsctl add-br br0
+          ovs-vsctl add-br br0
           for path in /proc/sys/net/ipv4/conf/eth*; do
-	    iface=$(basename $path)
-	    ovs-vsctl add-port br0 $iface
+            iface=$(basename $path)
+            ovs-vsctl add-port br0 $iface
           done
-	  ovs-vsctl set-controller br0 ptcp:6633
+          ovs-vsctl set-controller br0 ptcp:6633
         fi
