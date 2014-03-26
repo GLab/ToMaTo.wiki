@@ -15,14 +15,15 @@
 4. Install TinyCore
   * Select installer from bottom menu
   * 1st screen: "Frugal", "Whole disk", "sda"
-  * 2nd screen: "ext4"
+  * 2nd screen: "vfat"
   * 3rd screen: "kmap=qwertz/de-latin1-nodeadkeys superuser"
   * 4th screen: "Core only", "Non-US keyboard layout support"
   * Shutdown TinyCore after installation
   
 5. Boot installed system
 
-        $> kvm -hda tinycore.qcow2 -m 1000
+        $> mkdir -p floppy
+        $> kvm -hda tinycore.qcow2 -m 1000 -fda fat:rw:floppy
   
 6. Prepare build environment
 
