@@ -53,28 +53,21 @@
         KVM:$> wget http://tcztools.googlecode.com/hg/tcztools.tcz
         KVM:$> tce-load -i tcztools
         KVM:$> echo /mnt/sda1/tce > /opt/.tce_dir
-        KVM:$> vi openvswitch.tcz.info
-  * Put in the following information:
-
-          Title:          openvswitch.tcz
-          Description:    openvswitch
-          Version:        1.9.3
-          Author:         Many
-          Original-site:  http://www.openvswitch.org
-          Copying-policy: Apache 2.0
-          Size:           ----
-          Extension_by:   [NAME]
-          Comments:       Built for TC 5.2
-          Change-log:     [leave]
-          Current:        [leave]
-
-  * Create the extension
-        
-          KVM:$> cd /root; sudo su
-          KVM:$> tcz-pack openvswitch
-
-  * Download the extension
-
-          KVM:$> cd /root; sudo su tc
-          KVM:$> tce-load -wi dropbear
-          KVM:$> scp openvswitch.tcz* /mnt/sda1/tce/optional/openvswitch.tcz* USER@HOST:PATH
+        KVM:$> cat > openvswitch.tcz.info <<EOF
+        Title:          openvswitch.tcz
+        Description:    openvswitch
+        Version:        1.9.3
+        Author:         Many
+        Original-site:  http://www.openvswitch.org
+        Copying-policy: Apache 2.0
+        Size:           ----
+        Extension_by:   [NAME]
+        Comments:       Built for TC 5.2
+        Change-log:     [leave]
+        Current:        [leave]
+        EOF
+        KVM:$> cd /root; sudo su
+        KVM:$> tcz-pack openvswitch
+        KVM:$> cd /root; sudo su tc
+        KVM:$> tce-load -wi dropbear
+        KVM:$> scp openvswitch.tcz* /mnt/sda1/tce/optional/openvswitch.tcz* USER@HOST:PATH
