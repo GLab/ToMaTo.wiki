@@ -158,7 +158,7 @@
         modprobe ipv6
         export PATH="$PATH:/usr/local/sbin:/usr/local/bin"
         if ! [ -f /usr/local/etc/openvswitch/conf.db ]; then
-	  ovsdb-tool create
+          ovsdb-tool create
         fi
         ovsdb-server --remote=punix:/usr/local/var/run/openvswitch/db.sock --remote=db:Open_vSwitch,manager_options --private-key=db:SSL,private_key --certificate=db:SSL,certificate --bootstrap-ca-cert=db:SSL,ca_cert --pidfile --detach
         ovs-vsctl --no-wait init
@@ -173,3 +173,4 @@
           done
           ovs-vsctl set-controller br0 ptcp:6633
         fi
+        EOF
