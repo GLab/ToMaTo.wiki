@@ -14,7 +14,7 @@
 4. Install TinyCore
   * Select installer from bottom menu
   * 1st screen: "Frugal", "Whole disk", "sda"
-  * 2nd screen: "vfat"
+  * 2nd screen: "ext4"
   * 3rd screen: "kmap=qwertz/de-latin1-nodeadkeys superuser"
   * 4th screen: "Core only", "Non-US keyboard layout support"
   * Shutdown TinyCore after installation
