@@ -140,10 +140,36 @@
 1. Install some usefull packets
 
         KVM:$> cd /root; sudo su tc
-        KVM:$> tce-load -wi nano dropear openssl-1.0.0 net-tools
+        KVM:$> tce-load -wi nano dropear openssl-1.0.0 net-tools ipv6-3.8.13-tinycore
         KVM:$> scp USER@HOST:PATH/{openvswitch,bridge-utils,tunctl}.tcz* /mnt/sda1/tce/optional
         KVM:$> echo >> /mnt/sda1/tce/onboot.lst <<EOF
         tunctl.tcz
         bridge-utils.tcz
         openvswitch.tcz
         EOF
+
+1. Create a startup script
+
+        KVM:$> cat > /opt/localboot.sh <<EOF
+        #!/bin/sh
+        # put other system startup commands here
+        modprobe openvswitch
+        modprobe 8021q
+        modprobe ipv6
+        export PATH="$PATH:/usr/local/sbin:/usr/local/bin"
+        if ! [ -f /usr/local/etc/openvswitch/conf.db ]; then
+	  ovsdb-tool create
+        fi
+        ovsdb-server --remote=punix:/usr/local/var/run/openvswitch/db.sock --remote=db:Open_vSwitch,manager_options --private-key=db:SSL,private_key --certificate=db:SSL,certificate --bootstrap-ca-cert=db:SSL,ca_cert --pidfile --detach
+        ovs-vsctl --no-wait init
+        ovs-vswitchd --pidfile --detach
+        sysctl -w net.ipv4.ip_forward=1
+        sysctl -w net.ipv6.conf.all.forwarding=1
+        if ! $(ovs-vsctl list-br | fgrep br0 >/dev/null); then
+	  ovs-vsctl add-br br0
+          for path in /proc/sys/net/ipv4/conf/eth*; do
+	    iface=$(basename $path)
+	    ovs-vsctl add-port br0 $iface
+          done
+	  ovs-vsctl set-controller br0 ptcp:6633
+        fi
