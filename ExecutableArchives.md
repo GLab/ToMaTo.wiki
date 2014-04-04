@@ -27,7 +27,7 @@ The start script should start with a shebang, so that it can be executed directl
 Executable archives are not available in the state created. On KVM devices, uploading is not possible while the device is started.
 
 ###Guest Modules
-In order to run the auto-execution, the testbed device must be set up. It requires the nlXTP guest modules (link coming soon).
+In order to run the auto-execution, the testbed device must be set up. It requires the [nlXTP guest modules](http://packages.tomato-lab.org/deb/pool/main/n/nlxtp-guest-modules/).
 The guest modules consist of a daemon, which waits for the start script to appear, and a monitor, which loads the start script with the correct environment variables and monitors its execution status.
 
 Guest modules are currently only available for linux systems. If you are unsure whether a template has the guest modules installed, check whether you see a "not-installed" warning in the device's configuration window.
