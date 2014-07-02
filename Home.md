@@ -38,6 +38,7 @@ The administrator manual covers topics of major interest for ToMaTo administrato
 ### For Host Administrators
 
 * [Host installation](http://tomato.readthedocs.org/en/latest/hostmanager/tomato/installation/)
+* [[Common host problems|HostProblems]]
 * [[Host management|HostManagement]]
 * [[External network management|ExternalNetworkManagement]]
 
