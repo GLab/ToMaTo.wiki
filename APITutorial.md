@@ -14,7 +14,7 @@ Then, copy the `cli` directory inside this repository to a place you want it to 
 
 In order to connect, we have to start the command-line client with the needed parameters.
 ```
-**t-gerhard@mypc:/home/t-gerhard/work/ToMaTo/cli $** ./tomato.py -h master.tomato-lab.org -p 8000 -s -U tim.gerhard
+t-gerhard@mypc:/home/t-gerhard/work/ToMaTo/cli $ ./tomato.py -h master.tomato-lab.org -p 8000 -s -U tim.gerhard
 ```
 This creates a connection to the host _master.tomato-lab.org_ on port _8000_, using SSL, as the user _tim.gerhard_. You must enter your own username here.
 
@@ -91,4 +91,12 @@ To change the template of the previously created element, we have to modify the 
 ```
 You can try to change different settings if you want to. Some values must be references to other objects (like template), some can be freely changed (like name), and some are read-only (like state).
 
-In the following, this tutorial assumes that you know how to 
+_(TODO: to be continued...)_
+
+## Starting your topology
+
+_(TODO: to be continued...)_
+
+## Uploads and Downloads
+
+_(TODO: to be continued...)_
