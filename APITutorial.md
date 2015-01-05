@@ -1,6 +1,16 @@
 # API Tutorial
 In this tutorial you will learn how to use the API.
-We will use the command-line client to access the API. All these functions can also be [[used in a script|ApiUsage#the-python-library]].
+
+We will use the command-line client to access the API. All these functions can also be [[used in a script|ApiUsage#the-python-library]] if you want to create automated scripts.
+
+This tutorial assumes that you understand how the ToMaTo editor works. If you do not know ToMaTo, you should start with the [[web tutorials|https://master.tomato-lab.org/tutorial]]. It further assumes basic knowledge about [[python|https://www.python.org/]]. You should be familiar with a Linux terminal.
+
+## Installing the command-line client
+
+First, clone the ToMaTo repository using Git in a temporary directory: `git clone git@github.com:GLab/ToMaTo.git`
+Then, copy the `cli` directory inside this repository to a place you want it to be.
+
+## Connecting to the backend.
 
 In order to connect, we have to start the command-line client with the needed parameters.
 ```
@@ -16,13 +26,16 @@ just enter it.
 
 You can use `help()` in order to show a list of all available API commands. You can use `help(command_name)` in order to get more information (description, usage, etc.) about a command.
 
+## Creating our first topology with elements
+
 We can create a new [[topology|Concepts#the-topology]] by using the command `topology_create()`:
 ```
 >>> topology_create()
 {'elements': [], 'connections': [], 'attrs': {'name': 'Topology #102', 'site': None}, 'timeout': 1420467725.234108, 'usage': None, 'id': 102, 'permissions': {'tim.gerhard@': 'owner'}}
 >>>
 ```
-The command returns the _info_ of the newly created topology. You need to remember the ID, which is `102` in this case.
+The command returns the _info_ of the newly created topology. This is always a python dictionary. You need to remember the ID, which is `102` in this case.
+The topology contains additional information, like the timeout (when you have to renew the topology), permissions, a list of all elements and connections, etc.
 
 If you want to see more information about the topology, you can always use the `topology_info(102)` method:
 ```
@@ -76,4 +89,6 @@ To change the template of the previously created element, we have to modify the 
 {'parent': None, 'info_sync_date': 0, 'state': 'created', 'id': 351, 'connection': None, 'attrs': {'profile': 'normal', 'name': 'openvz351', 'host_info': {'fileserver_port': None, 'problems': None, 'site': None, 'address': None}, 'hostname': 'openvz351', 'site': None, 'host': None, 'template': 'debian-6.0_x86'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'openvz', 'children': [], 'topology': 102}
 >>>
 ```
+You can try to change different settings if you want to. Some values must be references to other objects (like template), some can be freely changed (like name), and some are read-only (like state).
 
+In the following, this tutorial assumes that you know how to 
