@@ -1,0 +1,79 @@
+# API Tutorial
+In this tutorial you will learn how to use the API.
+We will use the command-line client to access the API. All these functions can also be [[used in a script|ApiUsage#the-python-library]].
+
+In order to connect, we have to start the command-line client with the needed parameters.
+```
+**t-gerhard@mypc:/home/t-gerhard/work/ToMaTo/cli $** ./tomato.py -h master.tomato-lab.org -p 8000 -s -U tim.gerhard
+```
+This creates a connection to the host _master.tomato-lab.org_ on port _8000_, using SSL, as the user _tim.gerhard_. You must enter your own username here.
+
+When prompted for the password
+```
+Password:
+```
+just enter it.
+
+You can use `help()` in order to show a list of all available API commands. You can use `help(command_name)` in order to get more information (description, usage, etc.) about a command.
+
+We can create a new [[topology|Concepts#the-topology]] by using the command `topology_create()`:
+```
+>>> topology_create()
+{'elements': [], 'connections': [], 'attrs': {'name': 'Topology #102', 'site': None}, 'timeout': 1420467725.234108, 'usage': None, 'id': 102, 'permissions': {'tim.gerhard@': 'owner'}}
+>>>
+```
+The command returns the _info_ of the newly created topology. You need to remember the ID, which is `102` in this case.
+
+If you want to see more information about the topology, you can always use the `topology_info(102)` method:
+```
+>>> topology_info(102)
+{'elements': [], 'connections': [], 'attrs': {'name': 'Topology #102', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464000.0, 'measurements': 0, 'end': 1420464300.0}, 'id': 102, 'permissions': {'tim.gerhard@': 'owner'}}
+>>>
+```
+The difference to the return value of the first call was that this includes some usage statistics, which are automatically created by the backend.
+
+We can change the name of this topology using the `topology_modify` command:
+```
+>>> topology_modify(102,{'name': 'My first try on using the API'})
+{'elements': [], 'connections': [], 'attrs': {'name': 'My first try on using the API', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464300.0, 'measurements': 0, 'end': 1420464600.0}, 'id': 102, 'permissions': {'tim.gerhard@': 'owner'}}
+>>>
+```
+
+To create an element, we use the `element_create(102,'openvz')` command. This creates an [[OpenVZ|DeviceTypes#-openvz-device]] on the topology `102`:
+```
+>>> element_create(102,'openvz')
+{'parent': None, 'info_sync_date': 0, 'state': 'created', 'id': 351, 'connection': None, 'attrs': {'profile': 'normal', 'name': 'openvz351', 'host_info': {'fileserver_port': None, 'problems': None, 'site': None, 'address': None}, 'hostname': 'openvz351', 'site': None, 'host': None, 'template': 'debian-7.0_x86'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'openvz', 'children': [], 'topology': 102}
+>>>
+```
+
+This element has the ID `351` (you can see this in the return value of the command), and is now visible in the topology info:
+```
+>>> topology_info(102)
+{'elements': [351], 'connections': [], 'attrs': {'name': 'My first try on using the API', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464600.0, 'measurements': 0, 'end': 1420464900.0}, 'id': 102, 'permissions': {'tim.gerhard@': 'owner'}}
+>>>
+```
+The topology info contains a list of all elements, and a list of all connections.
+
+We now want to change the template of our element. To do this, we first need to get a list of all available templates.
+
+Templates are, like profiles, external networks, and external network interfaces, resources. This means, that there is no `template_list` command. Instead, you can use `resource_list('template')`, which lists all resources of type _template_.
+However, this command creates a huge list of resources, including all the details about everything. We are only interested in the names of all _linux_ templates for _OpenVZ_ devices. Thus, we make use of the fact that we are using a python shell.
+the API call returns a list of dictionaries. We can iterate through this list, and printing the names and descriptions of all templates of the subtype _linux_ and tech _openvz_, using python syntax:
+```
+>>> for t in resource_list('template'):
+...  if t['attrs']['subtype'] == 'linux' and t['attrs']['tech'] == 'openvz':
+...   print t['attrs']['name'], '|', t['attrs']['description']
+... 
+debian-6.0_x86 | Debian 6.0 (x86)
+debian-7.0_x86 | Debian 7.0 (x86)
+debian-6.0_x86_64 | Debian 6.0 (x86_64)
+>>> 
+```
+
+To change the template of the previously created element, we have to modify the _template_ value of the element:
+```
+>>> element_modify(351,{'template':'debian-6.0_x86'})
+{'parent': None, 'info_sync_date': 0, 'state': 'created', 'id': 351, 'connection': None, 'attrs': {'profile': 'normal', 'name': 'openvz351', 'host_info': {'fileserver_port': None, 'problems': None, 'site': None, 'address': None}, 'hostname': 'openvz351', 'site': None, 'host': None, 'template': 'debian-6.0_x86'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'openvz', 'children': [], 'topology': 102}
+>>>
+```
+
