@@ -20,7 +20,7 @@ It offers a python shell, where all API functions can be accessed as global func
 To see a list of available commands, type `help()`. To see the documentation of a certain command, type `help(command)`
 
 ### The python library
-The library is contained in the `lib` folder. In order to access the API, a `ServerProxy` object has to be created using the `getConnection` function:
+The library is contained in the `lib` folder. In order to access the API, a `ServerProxy` object has to be created using the `getConnection` function. All available API commands can then be called as methods on this object:
 ```
 from lib import getConnection
 api = getConnection(hostname, port, ssl, username, password, client_cert) #username, password and client_cert are all optional, but either username and password or client_cert have to be provided.
