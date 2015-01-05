@@ -17,6 +17,8 @@ The German-Lab ToMaTo API server runs on tomato.german-lab.de on port 8000 and u
 
 It offers a python shell, where all API functions can be accessed as global functions.
 
+To see a list of available commands, type `help()`. To see the documentation of a certain command, type `help(command)`
+
 ### The python library
 The library is contained in the `lib` folder. In order to access the API, a `ServerProxy` object has to be created using the `getConnection` function:
 ```
@@ -27,3 +29,54 @@ print api.account_info()
 
 ## API documentation
 Good examples how to use the API can be obtained from the [test cases](../tree/master/cli/tests). More information about the API can be found in the [APIDocumentation](http://tomato.readthedocs.org/en/latest/backend/tomato/api/).
+
+## Understanding the API
+The API uses RPC, which means that it uses imperative syntax.
+
+It offers access to objects of different classes:
+* account
+* topology
+* element
+* connection
+* host
+* site
+* organization
+(and others)
+
+Objects are referenced by a unique ID.
+
+Every of these classes has different methods, usually they are:
+* `create` (class method)
+* `list` (class method)
+* `remove` (object method)
+* `info` (object method)
+* `modify` (object method)
+* `action` (object method, only available for topology, element, and connection objects to change their [[state|Concepts#states-and-state-changes]])
+
+API commands are usually of the form `[class]_[command]`, for example `topology_list`
+Thus, to get a list of all _topologies_, call `topology_list()`
+
+In order to call a method on an object, you have to pass its ID as the first parameter.
+I.e., to call the _info_ method on a _topology_ object, call `topology_info(id)`. The _create_ method usually returns the ID of the newly created object, and the ID is included in result lists. The ID of an object cannot be changed.
+
+The _modify_ method usually takes an argument called `attrs`, which can be understood as a dictionary which overwrites values which are returned by the _info_ method.
+I.e., if _site_info_ returns
+```
+>>>site_info('ukl')
+{'geolocation': {'latitude': 49.4400657, 'longitude': 7.7491265}, 
+'description': 'TU Kaiserslautern', 
+'location': 'Germany', 
+'description_text': 'University of Kaiserslautern', 
+'organization': 'ukl', 
+'name': 'ukl'}
+```
+and you want to change some values, you can call
+```
+site_modify('ukl',
+            {   'description': 'Technische Universität Kaiserslautern',
+                'location': 'Kaiserslautern'
+            }
+           )
+```
+
+You should check the exact arguments and their meaning in the API documentation, since some methods require or support additional parameters.
