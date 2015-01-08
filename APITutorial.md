@@ -91,7 +91,33 @@ To change the template of the previously created element, we have to modify the 
 ```
 You can try to change different settings if you want to. Some values must be references to other objects (like template), some can be freely changed (like name), and some are read-only (like state).
 
-_(TODO: to be continued...)_
+As a next step, we want to connect our element to the Internet. In the editor, this would mean to place an _Internet_ element in the workspace, and then connect it to our OpenVZ device.
+So first, let's create a new internet device. To do this, we have to create an _external_network_ element first, which we then set to be of the kind _internet_.
+```
+>>> element_create(102,"external_network")
+{'parent': None, 'state': 'created', 'id': 352, 'connection': None, 'attrs': {'restricted': False, 'samenet': False, 'name': 'external_network352'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'external_network', 'children': [], 'topology': 102}
+>>> element_modify(352,{'kind':'internet'})
+{'parent': None, 'state': 'created', 'id': 352, 'connection': None, 'attrs': {'restricted': False, 'kind': 'internet', 'samenet': False, 'name': 'external_network352'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'external_network', 'children': [], 'topology': 102}
+>>>
+```
+Similar to the list of templates, you can get all available types of external network by querying `resource_list('network')`
+
+Connecting these two first requires us to create interfaces on the devices.
+
+So let's create an _openvz_interface_ for the OpenVZ device, and an _external_network_endpoint_ for the external network:
+```
+>>> element_create(102,'openvz_interface',parent=351)
+{'parent': 351, 'state': 'created', 'id': 353, 'connection': None, 'attrs': {'name': 'eth0'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'openvz_interface', 'children': [], 'topology': 102}
+>>> element_create(102,'external_network_endpoint',parent=352)
+{'parent': 352, 'state': 'created', 'id': 354, 'connection': None, 'attrs': {'name': 'external_network_endpoint354'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'external_network_endpoint', 'children': [], 'topology': 102}
+>>>
+```
+Now, we can connect the interfaces:
+```
+>>> connection_create(353,354)
+{'elements': [353, 354], 'state': 'created', 'attrs': {'host_info': {'fileserver_port': None, 'problems': None, 'site': None, 'address': None}, 'bandwidth_to': 10000, 'host': None, 'bandwidth_from': 10000, 'emulation': True}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'fixed_bridge', 'id': 70}
+>>>
+```
 
 ## Starting your topology
 
