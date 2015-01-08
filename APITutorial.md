@@ -203,4 +203,15 @@ you can use this information (host, port, password) to access your device with a
 
 ## Uploads and Downloads
 
-_(TODO: to be continued...)_
+_(TODO: to be created...)_
+
+## Shutting down the topology
+
+_(TODO: to be created...)_
+
+## How to find out more
+
+If you want to find out more (e.g., how to create a switch), you can inspect the elements in the editor.
+In the _Options_ tab, you can enable _Show IDs_ and _Debug_. The first one will show you element and connection IDs in the respective right-click menus. The Latter will grant you the _Debug_ entry in all right-click menus, which you can use to view _element_info_ or _connection_info_ directly. Use this to examine what you want to do, and then re-create this in the command-line client.
+
+You can also use the [[API documentation|http://tomato.readthedocs.org/en/latest/backend/tomato/api/]].
