@@ -158,7 +158,48 @@ Now, we can start both elements:
 
 ## accessing the device
 
-_(TODO: to be continued...)_
+You will now see that the element_info of the element has some more attributes:
+```
+>>> element_info(351)
+{'parent': None, 
+ 'info_sync_date': 1420729239.524069,
+ 'state': 'started',
+ 'id': 351,
+ 'connection': None,
+ 'attrs': {'profile': 'normal',
+           'vncpassword':
+           'e91a11fc29cab36b30d19583432c7084',
+           'rextfv_supported': True,
+           'vncport': 6650,
+           'diskspace': 10240,
+           'host_info': {'fileserver_port': 8888,
+                         'problems': [],
+                         'site': 'ukl',
+                         'address': '131.246.112.50'},
+           'websocket_pid': 278232,
+           'ram': 512,
+           'vmid': 1621,
+           'site': None,
+           'websocket_port': 6222,
+           'vncpid': 278190,
+           'host': 'ukl.50',
+           'template': 'debian-6.0_x86',
+           'rextfv_run_status': {'readable': False},
+           'rextfv_max_size': None,
+           'last_sync': 1420729239.524069,
+           'hostname': 'openvz351',
+           'name': 'openvz351'},
+ 'debug': {'host_connections': [],
+           'host_elements': [['ukl.50', 300]]},
+ 'type': 'openvz',
+ 'children': [353],
+ 'topology': 102}
+>>>
+```
+For accessing the device, we are interested in the VNC info. For this, we need:
+* the host's address (attrs/host_info/address), the VNC port (attrs/vncport), and the VNC password (attrs/vncpassword)
+
+you can use this information (host, port, password) to access your device with any VNC client.
 
 ## Uploads and Downloads
 
