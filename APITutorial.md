@@ -119,7 +119,30 @@ Now, we can connect the interfaces:
 >>>
 ```
 
+###Recap
+This is a summary of what we have achieved so far
+* created a topology (ID 102)
+* created an OpenVZ device (ID 351)
+* created an external network, and network interfaces on both this network and the OpenVZ device
+* created a connection (ID 70)
+
 ## Starting your topology
+
+As a next step, we want to start our topology.
+
+Before we start, we may want to renew our topology (To prevent topology timeout). To do this,
+
+To do this, we can either start each device and connection individually, or let the backend handle this by calling an action on the topology.
+To control the topology, you can use the `topology_action(id,action)` command.
+
+You can run actions on each element or connection using the command `element_action(id,action)`, e.g. `element_action(351,'prepare')`, or `connection_action(id,action)` respectively.
+In this case, you only need to control the root elements (i.e., the OpenVZ device and the external network). All child elements and connections automatically have the same state as their parents; the connection is only started when both sides are started.
+To start our OpenVZ device, run
+```
+
+```
+
+## accessing the device
 
 _(TODO: to be continued...)_
 
