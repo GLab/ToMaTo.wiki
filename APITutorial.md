@@ -130,16 +130,30 @@ This is a summary of what we have achieved so far
 
 As a next step, we want to start our topology.
 
-Before we start, we may want to renew our topology (To prevent topology timeout). To do this,
+Before we start, we may want to renew our topology (To prevent topology timeout). To do this, use the renew action:
+```
+>>> topology_action(102,'renew',{'timeout':3*60*60*24})
+>>>
+```
 
 To do this, we can either start each device and connection individually, or let the backend handle this by calling an action on the topology.
 To control the topology, you can use the `topology_action(id,action)` command.
 
 You can run actions on each element or connection using the command `element_action(id,action)`, e.g. `element_action(351,'prepare')`, or `connection_action(id,action)` respectively.
 In this case, you only need to control the root elements (i.e., the OpenVZ device and the external network). All child elements and connections automatically have the same state as their parents; the connection is only started when both sides are started.
-To start our OpenVZ device, run
+There is no need to prepare the external network; it can be started directly. 
+To prepare our OpenVZ device, run
 ```
+>>> element_action(351,'prepare')
+>>> 
+```
+You can see that the interface (ID 353) has also been prepared by fetching its element_info.
 
+Now, we can start both elements:
+```
+>>> element_action(351,'prepare')
+>>> element_info(353)
+>>>
 ```
 
 ## accessing the device
