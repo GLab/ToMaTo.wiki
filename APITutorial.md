@@ -203,11 +203,53 @@ you can use this information (host, port, password) to access your device with a
 
 ## Uploads and Downloads
 
-_(TODO: to be created...)_
+This section is about uploading or downloading disk images or [[executable archives|ExecutableArchives]].
+
+The tomato library offers upload and download functions which help us performing uploads and downloads. You have to import them to the cli client first:
+```
+>>> from .lib import upload,download
+>>>
+```
+
+First, you need some information about the element's host which you can get from the element info. attrs/host_info/address attrs/host_info/fileserver_port
+
+In order to download a disk image, you need a so-called _grant_. You can get it via an action. Since our device is currently _started_, you have to stop it first.
+```
+>>> element_action(351,"stop")
+>>> element_action(351,"download_grant")
+'a83d2277fcac3c1e7c7d849f0eaecb92'
+>>> 
+```
+
+You can then combine the host information and the grant to get the download URL:  `http://[address]:[port]/[grant]/download`. The `download` function from the library takes the URL and a target filename as arguments. So in our case, we run:
+```
+>>> download('http://131.246.112.50:8888/a83d2277fcac3c1e7c7d849f0eaecb92/download','/home/t-gerhard/dl.tar.gz')
+>>>
+```
+
+The upload process is similar: You need a grant to upload, and then upload the file via HTTP. After this, you have to tell the system that the upload is completed and it shall use the upload:
+```
+>>> element_action(351,"upload_grant")
+'d471f771cae79ecd72bb41fb17bade7c'
+>>> upload('http://131.246.112.50:8888/d471f771cae79ecd72bb41fb17bade7c/upload','/home/t-gerhard/dl.tar.gz')
+>>> element_action(351,"upload_use")
+>>> 
+```
+In this example, the previously downloaded file was uploaded. Of course, you could have chosen another disk image as well.
+
+
 
 ## Shutting down the topology
 
-_(TODO: to be created...)_
+After you have finished your experiment, you should shut down your topology. To do this, you can simply run
+```
+>>> topology_action(102,"destroy")
+```
+
+To completely remove the topology, run
+```
+topology_remove(102)
+```
 
 ## How to find out more
 
