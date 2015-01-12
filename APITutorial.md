@@ -32,14 +32,15 @@ We can create a new [[topology|Concepts#the-topology]] by using the command `top
 ```
 >>> topology_create()
 {'elements': [], 'connections': [], 'attrs': {'name': 'Topology #102', 'site': None}, 'timeout': 1420467725.234108, 'usage': None, 'id': 102, 'permissions': {'john.doe@': 'owner'}}
+>>> top_id = _['id']
 >>>
 ```
-The command returns the _info_ of the newly created topology. This is always a python dictionary. You need to remember the ID, which is `102` in this case.
+The command returns the _info_ of the newly created topology. This is always a python dictionary. You need to remember the ID, which is `102` in this case. the second command saves this ID to a variable called `top_id`.
 The topology contains additional information, like the timeout (when you have to renew the topology), permissions, a list of all elements and connections, etc.
 
 If you want to see more information about the topology, you can always use the `topology_info(102)` method:
 ```
->>> topology_info(102)
+>>> topology_info(top_id)
 {'elements': [], 'connections': [], 'attrs': {'name': 'Topology #102', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464000.0, 'measurements': 0, 'end': 1420464300.0}, 'id': 102, 'permissions': {'john.doe@': 'owner'}}
 >>>
 ```
@@ -47,21 +48,22 @@ The difference to the return value of the first call was that this includes some
 
 We can change the name of this topology using the `topology_modify` command:
 ```
->>> topology_modify(102,{'name': 'My first try on using the API'})
+>>> topology_modify(top_id,{'name': 'My first try on using the API'})
 {'elements': [], 'connections': [], 'attrs': {'name': 'My first try on using the API', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464300.0, 'measurements': 0, 'end': 1420464600.0}, 'id': 102, 'permissions': {'john.doe@': 'owner'}}
 >>>
 ```
 
 To create an element, we use the `element_create(102,'openvz')` command. This creates an [[OpenVZ|DeviceTypes#-openvz-device]] on the topology `102`:
 ```
->>> element_create(102,'openvz')
+>>> element_create(top_id,'openvz')
 {'parent': None, 'info_sync_date': 0, 'state': 'created', 'id': 351, 'connection': None, 'attrs': {'profile': 'normal', 'name': 'openvz351', 'host_info': {'fileserver_port': None, 'problems': None, 'site': None, 'address': None}, 'hostname': 'openvz351', 'site': None, 'host': None, 'template': 'debian-7.0_x86'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'openvz', 'children': [], 'topology': 102}
+>>> dev_id = _['id']
 >>>
 ```
 
 This element has the ID `351` (you can see this in the return value of the command), and is now visible in the topology info:
 ```
->>> topology_info(102)
+>>> topology_info(top_id)
 {'elements': [351], 'connections': [], 'attrs': {'name': 'My first try on using the API', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464600.0, 'measurements': 0, 'end': 1420464900.0}, 'id': 102, 'permissions': {'john.doe@': 'owner'}}
 >>>
 ```
@@ -85,7 +87,7 @@ debian-6.0_x86_64 | Debian 6.0 (x86_64)
 
 To change the template of the previously created element, we have to modify the _template_ value of the element:
 ```
->>> element_modify(351,{'template':'debian-6.0_x86'})
+>>> element_modify(dev_id,{'template':'debian-6.0_x86'})
 {'parent': None, 'info_sync_date': 0, 'state': 'created', 'id': 351, 'connection': None, 'attrs': {'profile': 'normal', 'name': 'openvz351', 'host_info': {'fileserver_port': None, 'problems': None, 'site': None, 'address': None}, 'hostname': 'openvz351', 'site': None, 'host': None, 'template': 'debian-6.0_x86'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'openvz', 'children': [], 'topology': 102}
 >>>
 ```
@@ -94,9 +96,10 @@ You can try to change different settings if you want to. Some values must be ref
 As a next step, we want to connect our element to the Internet. In the editor, this would mean to place an _Internet_ element in the workspace, and then connect it to our OpenVZ device.
 So first, let's create a new internet device. To do this, we have to create an _external_network_ element first, which we then set to be of the kind _internet_.
 ```
->>> element_create(102,"external_network")
+>>> element_create(top_id,"external_network")
 {'parent': None, 'state': 'created', 'id': 352, 'connection': None, 'attrs': {'restricted': False, 'samenet': False, 'name': 'external_network352'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'external_network', 'children': [], 'topology': 102}
->>> element_modify(352,{'kind':'internet'})
+>>> inet_id = _['id']
+>>> element_modify(inet_id,{'kind':'internet'})
 {'parent': None, 'state': 'created', 'id': 352, 'connection': None, 'attrs': {'restricted': False, 'kind': 'internet', 'samenet': False, 'name': 'external_network352'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'external_network', 'children': [], 'topology': 102}
 >>>
 ```
@@ -106,24 +109,24 @@ Connecting these two first requires us to create interfaces on the devices.
 
 So let's create an _openvz_interface_ for the OpenVZ device, and an _external_network_endpoint_ for the external network:
 ```
->>> element_create(102,'openvz_interface',parent=351)
+>>> element_create(top_id,'openvz_interface',parent=dev_id)
 {'parent': 351, 'state': 'created', 'id': 353, 'connection': None, 'attrs': {'name': 'eth0'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'openvz_interface', 'children': [], 'topology': 102}
->>> element_create(102,'external_network_endpoint',parent=352)
+>>> element_create(top_id,'external_network_endpoint',parent=inet_id)
 {'parent': 352, 'state': 'created', 'id': 354, 'connection': None, 'attrs': {'name': 'external_network_endpoint354'}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'external_network_endpoint', 'children': [], 'topology': 102}
 >>>
 ```
 Now, we can connect the interfaces:
 ```
->>> connection_create(353,354)
+>>> connection_create(dev_id,inet_id)
 {'elements': [353, 354], 'state': 'created', 'attrs': {'host_info': {'fileserver_port': None, 'problems': None, 'site': None, 'address': None}, 'bandwidth_to': 10000, 'host': None, 'bandwidth_from': 10000, 'emulation': True}, 'debug': {'host_connections': [], 'host_elements': []}, 'type': 'fixed_bridge', 'id': 70}
 >>>
 ```
 
 ### Recap
 This is a summary of what we have achieved so far
-* created a topology (ID 102)
-* created an OpenVZ device (ID 351)
-* created an external network, and network interfaces on both this network and the OpenVZ device
+* created a topology (ID 102, top_id)
+* created an OpenVZ device (ID 351, dev_id)
+* created an external network (ID 352, inet_id), and network interfaces on both this network and the OpenVZ device
 * created a connection (ID 70)
 
 ## Starting Your Topology
@@ -132,27 +135,27 @@ As a next step, we want to start our topology.
 
 Before we start, we may want to renew our topology (To prevent topology timeout). To do this, use the renew action:
 ```
->>> topology_action(102,'renew',{'timeout':3*60*60*24})
+>>> topology_action(top_id,'renew',{'timeout':3*60*60*24})
 >>>
 ```
 
 Now, we can either start each device and connection individually, or let the backend handle this by calling an action on the topology.
 To control the topology, you can use the `topology_action(id,action)` command.
 
-However, in this tutorial, we want to run the commands individually. You can run actions on each element or connection using the command `element_action(id,action)`, e.g. `element_action(351,'prepare')`, or `connection_action(id,action)` respectively.
+However, in this tutorial, we want to run the commands individually. You can run actions on each element or connection using the command `element_action(id,action)`, e.g. `element_action(id,'prepare')`, or `connection_action(id,action)` respectively.
 In this case, you only need to control the root elements (i.e., the OpenVZ device and the external network). All child elements and connections automatically have the same state as their parents; the connection is only started when both sides are started.
 There is no need to prepare the external network; it can be started directly. 
 To prepare our OpenVZ device, run
 ```
->>> element_action(351,'prepare')
+>>> element_action(dev_id,'prepare')
 >>> 
 ```
 You can see that the interface (ID 353) has also been prepared by fetching its element_info.
 
 Now, we can start both elements:
 ```
->>> element_action(351,'prepare')
->>> element_info(353)
+>>> element_action(dev_id, 'start')
+>>> element_action(inet_id,'start')
 >>>
 ```
 
@@ -163,13 +166,13 @@ First, let's import json so we can get a better readable output:
 >>> import json
 >>>
 ```
-You can now use `print json.dumps(_, indent=2)` after a command to get a better structured result.
+You can now use `print json.dumps(res, indent=2)` (where res is the result of a command) after a command to get a better structured result.
 
 You will now see that the element_info of the element has some more attributes:
 ```
->>> element_info(351)
+>>> el_inf = element_info(dev_id)
 {'parent': None, 'info_sync_date': 1420729239.524069, 'state': 'started', 'id': 351, 'connection': None, 'attrs': {'profile': 'normal', 'vncpassword': 'e91a11fc29cab36b30d19583432c7084', 'rextfv_supported': True, 'vncport': 6650, 'diskspace': 10240, 'host_info': {'fileserver_port': 8888, 'problems': [], 'site': 'ukl', 'address': '131.246.112.50'}, 'websocket_pid': 278232, 'ram': 512, 'vmid': 1621, 'site': None, 'websocket_port': 6222, 'vncpid': 278190, 'host': 'ukl.50', 'template': 'debian-6.0_x86', 'rextfv_run_status': {'readable': False}, 'rextfv_max_size': None, 'last_sync': 1420729239.524069, 'hostname': 'openvz351', 'name': 'openvz351'}, 'debug': {'host_connections': [], 'host_elements': [['ukl.50', 300]]}, 'type': 'openvz', 'children': [353], 'topology': 102}
->>> print json.dumps(_, indent=2)
+>>> print json.dumps(el_inf, indent=2)
 {'parent': None, 
  'info_sync_date': 1420729239.524069,
  'state': 'started',
@@ -208,11 +211,11 @@ You will now see that the element_info of the element has some more attributes:
 For accessing the device, we are interested in the VNC info. For this, we need:
 the host's address (attrs/host_info/address), the VNC port (attrs/vncport), and the VNC password (attrs/vncpassword). You can get this via the command:
 ```
->>> print "vnc://"+_["attrs"]["host_info"]["address"]+":"+_["attrs"]["host_info"]["port"]
+>>> print "vnc://"+el_inf["attrs"]["host_info"]["address"]+":"+el_inf["attrs"]["host_info"]["port"]
 ```
 or, including the password:
 ```
->>> print "vnc://:"+_["attrs"]["vncpassword"]+"@"+_["attrs"]["host_info"]["address"]+":"+_["attrs"]["vncport"]
+>>> print "vnc://:"+el_inf["attrs"]["vncpassword"]+"@"+el_inf["attrs"]["host_info"]["address"]+":"+el_inf["attrs"]["vncport"]
 ```
 
 you can use this information (host, port, password) to access your device with any VNC client.
@@ -231,8 +234,8 @@ First, you need some information about the element's host which you can get from
 
 In order to download a disk image, you need a so-called _grant_. You can get it via an action. Since our device is currently _started_, you have to stop it first.
 ```
->>> element_action(351,"stop")
->>> element_action(351,"download_grant")
+>>> element_action(dev_id,"stop")
+>>> element_action(dev_id,"download_grant")
 'a83d2277fcac3c1e7c7d849f0eaecb92'
 >>> 
 ```
@@ -245,26 +248,26 @@ You can then combine the host information and the grant to get the download URL:
 
 The upload process is similar: You need a grant to upload, and then upload the file via HTTP. After this, you have to tell the system that the upload is completed and it shall use the upload:
 ```
->>> element_action(351,"upload_grant")
+>>> element_action(dev_id,"upload_grant")
 'd471f771cae79ecd72bb41fb17bade7c'
 >>> upload('http://131.246.112.50:8888/d471f771cae79ecd72bb41fb17bade7c/upload','/home/t-gerhard/dl.tar.gz')
->>> element_action(351,"upload_use")
+>>> element_action(dev_id,"upload_use")
 >>> 
 ```
 In this example, the previously downloaded file was uploaded. Of course, you could have chosen another disk image as well.
 
-
+To upload or download executable archives, you can use the actions `rextfv_upload_grant`, `rextfv_upload_use`, or `rextfv_download_grant` similarly. The status of execution can be accessed in the element info.
 
 ## Shutting Down the Topology
 
 After you have finished your experiment, you should shut down your topology. To do this, you can simply run
 ```
->>> topology_action(102,"destroy")
+>>> topology_action(top_id,"destroy")
 ```
 
 To completely remove the topology, run
 ```
-topology_remove(102)
+topology_remove(top_id)
 ```
 
 ## How to Find Out More
