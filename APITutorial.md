@@ -206,7 +206,14 @@ You will now see that the element_info of the element has some more attributes:
 >>>
 ```
 For accessing the device, we are interested in the VNC info. For this, we need:
-* the host's address (attrs/host_info/address), the VNC port (attrs/vncport), and the VNC password (attrs/vncpassword)
+the host's address (attrs/host_info/address), the VNC port (attrs/vncport), and the VNC password (attrs/vncpassword). You can get this via the command:
+```
+>>> print "vnc://"+_["attrs"]["host_info"]["address"]+":"+_["attrs"]["host_info"]["port"]
+```
+or, including the password:
+```
+>>> print "vnc://:"+_["attrs"]["vncpassword"]+"@"+_["attrs"]["host_info"]["address"]+":"+_["attrs"]["vncport"]
+```
 
 you can use this information (host, port, password) to access your device with any VNC client.
 
