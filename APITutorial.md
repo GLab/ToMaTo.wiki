@@ -14,7 +14,7 @@ Then, copy the `cli` directory inside this repository to a place you want it to 
 
 In order to connect, we have to start the command-line client with the needed parameters.
 ```
-t-gerhard@mypc:/home/t-gerhard/work/ToMaTo/cli $ ./tomato.py -h master.tomato-lab.org -p 8000 -s -U tim.gerhard
+$> ./tomato.py -h master.tomato-lab.org -p 8000 -s -U tim.gerhard
 ```
 This creates a connection to the host _master.tomato-lab.org_ on port _8000_, using SSL, as the user _tim.gerhard_. You must enter your own username here.
 
