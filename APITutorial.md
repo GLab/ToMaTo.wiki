@@ -1,5 +1,5 @@
 # API Tutorial
-In this tutorial you will learn how to use the API.
+In this tutorial you will learn how to use the API. This API offers every functionality of the editor.
 
 We will use the command-line client to access the API. All these functions can also be [[used in a script|ApiUsage#the-python-library]] if you want to create automated scripts.
 
@@ -14,9 +14,9 @@ Then, copy the `cli` directory inside this repository to a place you want it to 
 
 In order to connect, we have to start the command-line client with the needed parameters.
 ```
-$> ./tomato.py -h master.tomato-lab.org -p 8000 -s -U tim.gerhard
+$> ./tomato.py -h master.tomato-lab.org -p 8000 -s -U john.doe
 ```
-This creates a connection to the host _master.tomato-lab.org_ on port _8000_, using SSL, as the user _tim.gerhard_. You must enter your own username here.
+This creates a connection to the host _master.tomato-lab.org_ on port _8000_, using SSL, as the user _john.doe_. You must enter your own username here.
 
 When prompted for the password
 ```
@@ -31,7 +31,7 @@ You can use `help()` in order to show a list of all available API commands. You 
 We can create a new [[topology|Concepts#the-topology]] by using the command `topology_create()`:
 ```
 >>> topology_create()
-{'elements': [], 'connections': [], 'attrs': {'name': 'Topology #102', 'site': None}, 'timeout': 1420467725.234108, 'usage': None, 'id': 102, 'permissions': {'tim.gerhard@': 'owner'}}
+{'elements': [], 'connections': [], 'attrs': {'name': 'Topology #102', 'site': None}, 'timeout': 1420467725.234108, 'usage': None, 'id': 102, 'permissions': {'john.doe@': 'owner'}}
 >>>
 ```
 The command returns the _info_ of the newly created topology. This is always a python dictionary. You need to remember the ID, which is `102` in this case.
@@ -40,7 +40,7 @@ The topology contains additional information, like the timeout (when you have to
 If you want to see more information about the topology, you can always use the `topology_info(102)` method:
 ```
 >>> topology_info(102)
-{'elements': [], 'connections': [], 'attrs': {'name': 'Topology #102', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464000.0, 'measurements': 0, 'end': 1420464300.0}, 'id': 102, 'permissions': {'tim.gerhard@': 'owner'}}
+{'elements': [], 'connections': [], 'attrs': {'name': 'Topology #102', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464000.0, 'measurements': 0, 'end': 1420464300.0}, 'id': 102, 'permissions': {'john.doe@': 'owner'}}
 >>>
 ```
 The difference to the return value of the first call was that this includes some usage statistics, which are automatically created by the backend.
@@ -48,7 +48,7 @@ The difference to the return value of the first call was that this includes some
 We can change the name of this topology using the `topology_modify` command:
 ```
 >>> topology_modify(102,{'name': 'My first try on using the API'})
-{'elements': [], 'connections': [], 'attrs': {'name': 'My first try on using the API', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464300.0, 'measurements': 0, 'end': 1420464600.0}, 'id': 102, 'permissions': {'tim.gerhard@': 'owner'}}
+{'elements': [], 'connections': [], 'attrs': {'name': 'My first try on using the API', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464300.0, 'measurements': 0, 'end': 1420464600.0}, 'id': 102, 'permissions': {'john.doe@': 'owner'}}
 >>>
 ```
 
@@ -62,7 +62,7 @@ To create an element, we use the `element_create(102,'openvz')` command. This cr
 This element has the ID `351` (you can see this in the return value of the command), and is now visible in the topology info:
 ```
 >>> topology_info(102)
-{'elements': [351], 'connections': [], 'attrs': {'name': 'My first try on using the API', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464600.0, 'measurements': 0, 'end': 1420464900.0}, 'id': 102, 'permissions': {'tim.gerhard@': 'owner'}}
+{'elements': [351], 'connections': [], 'attrs': {'name': 'My first try on using the API', 'site': None}, 'timeout': 1420467725.23411, 'usage': {'usage': {'traffic': 0.0, 'cputime': 0.0, 'diskspace': 0.0, 'memory': 0.0}, 'type': '5minutes', 'begin': 1420464600.0, 'measurements': 0, 'end': 1420464900.0}, 'id': 102, 'permissions': {'john.doe@': 'owner'}}
 >>>
 ```
 The topology info contains a list of all elements, and a list of all connections.
@@ -136,10 +136,10 @@ Before we start, we may want to renew our topology (To prevent topology timeout)
 >>>
 ```
 
-To do this, we can either start each device and connection individually, or let the backend handle this by calling an action on the topology.
+Now, we can either start each device and connection individually, or let the backend handle this by calling an action on the topology.
 To control the topology, you can use the `topology_action(id,action)` command.
 
-You can run actions on each element or connection using the command `element_action(id,action)`, e.g. `element_action(351,'prepare')`, or `connection_action(id,action)` respectively.
+However, in this tutorial, we want to run the commands individually. You can run actions on each element or connection using the command `element_action(id,action)`, e.g. `element_action(351,'prepare')`, or `connection_action(id,action)` respectively.
 In this case, you only need to control the root elements (i.e., the OpenVZ device and the external network). All child elements and connections automatically have the same state as their parents; the connection is only started when both sides are started.
 There is no need to prepare the external network; it can be started directly. 
 To prepare our OpenVZ device, run
@@ -158,9 +158,18 @@ Now, we can start both elements:
 
 ## accessing the device
 
+First, let's import json so we can get a better readable output:
+```
+>>> import json
+>>>
+```
+You can now use `print json.dumps(_, indent=2)` after a command to get a better structured result.
+
 You will now see that the element_info of the element has some more attributes:
 ```
 >>> element_info(351)
+{'parent': None, 'info_sync_date': 1420729239.524069, 'state': 'started', 'id': 351, 'connection': None, 'attrs': {'profile': 'normal', 'vncpassword': 'e91a11fc29cab36b30d19583432c7084', 'rextfv_supported': True, 'vncport': 6650, 'diskspace': 10240, 'host_info': {'fileserver_port': 8888, 'problems': [], 'site': 'ukl', 'address': '131.246.112.50'}, 'websocket_pid': 278232, 'ram': 512, 'vmid': 1621, 'site': None, 'websocket_port': 6222, 'vncpid': 278190, 'host': 'ukl.50', 'template': 'debian-6.0_x86', 'rextfv_run_status': {'readable': False}, 'rextfv_max_size': None, 'last_sync': 1420729239.524069, 'hostname': 'openvz351', 'name': 'openvz351'}, 'debug': {'host_connections': [], 'host_elements': [['ukl.50', 300]]}, 'type': 'openvz', 'children': [353], 'topology': 102}
+>>> print json.dumps(_, indent=2)
 {'parent': None, 
  'info_sync_date': 1420729239.524069,
  'state': 'started',
