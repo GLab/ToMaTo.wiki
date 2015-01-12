@@ -5,12 +5,12 @@ We will use the command-line client to access the API. All these functions can a
 
 This tutorial assumes that you understand how the ToMaTo editor works. If you do not know ToMaTo, you should start with the [[web tutorials|https://master.tomato-lab.org/tutorial]]. It further assumes basic knowledge about [[python|https://www.python.org/]]. You should be familiar with a Linux terminal.
 
-## Installing the command-line client
+## Installing the Command-Line Client
 
 First, clone the ToMaTo repository using Git in a temporary directory: `git clone git@github.com:GLab/ToMaTo.git`
 Then, copy the `cli` directory inside this repository to a place you want it to be.
 
-## Connecting to the backend.
+## Connecting to the Backend.
 
 In order to connect, we have to start the command-line client with the needed parameters.
 ```
@@ -26,7 +26,7 @@ just enter it.
 
 You can use `help()` in order to show a list of all available API commands. You can use `help(command_name)` in order to get more information (description, usage, etc.) about a command.
 
-## Creating our first topology with elements
+## Creating Our First Topology with Elements
 
 We can create a new [[topology|Concepts#the-topology]] by using the command `topology_create()`:
 ```
@@ -119,14 +119,14 @@ Now, we can connect the interfaces:
 >>>
 ```
 
-###Recap
+### Recap
 This is a summary of what we have achieved so far
 * created a topology (ID 102)
 * created an OpenVZ device (ID 351)
 * created an external network, and network interfaces on both this network and the OpenVZ device
 * created a connection (ID 70)
 
-## Starting your topology
+## Starting Your Topology
 
 As a next step, we want to start our topology.
 
@@ -156,7 +156,7 @@ Now, we can start both elements:
 >>>
 ```
 
-## accessing the device
+## Accessing the Device
 
 First, let's import json so we can get a better readable output:
 ```
@@ -255,7 +255,7 @@ In this example, the previously downloaded file was uploaded. Of course, you cou
 
 
 
-## Shutting down the topology
+## Shutting Down the Topology
 
 After you have finished your experiment, you should shut down your topology. To do this, you can simply run
 ```
@@ -267,7 +267,7 @@ To completely remove the topology, run
 topology_remove(102)
 ```
 
-## How to find out more
+## How to Find Out More
 
 If you want to find out more (e.g., how to create a switch), you can inspect the elements in the editor.
 In the _Options_ tab, you can enable _Show IDs_ and _Debug_. The first one will show you element and connection IDs in the respective right-click menus. The Latter will grant you the _Debug_ entry in all right-click menus, which you can use to view _element_info_ or _connection_info_ directly. Use this to examine what you want to do, and then re-create this in the command-line client.
