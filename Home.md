@@ -54,6 +54,7 @@ The developer manual covers topics of major interest for ToMaTo developers.
  * [API Documentation](http://tomato.readthedocs.org/en/latest/backend/tomato/api/)
  * [[Setting up a local test environment|TestEnvironment]]
  * [Template Creation](http://tomato.readthedocs.org/en/latest/docs/templates/)
+ * [[Test procedure|TestProcedure]]
 
 ## Other topics
 
