@@ -3,7 +3,7 @@
 Packet capturing can help to trace packages through the network and analyze communication streams.
 
 ## ToMaTo capabilities
-ToMaTo supports capturing of packets on connections on Tinc-based connectors. The capturing can be enabled in the editor in the properties of the connection. The captured packets are saved to a rotating set of files holding at most 50 MB of data. The capture files can be downloaded by clicking the "download capture" button in the control panel of the connection, or can be viewed via [CloudShark](http://cloudshark.org).
+ToMaTo supports capturing of packets on connections on Tinc-based connectors. The capturing can be enabled in the editor in the properties of the connection. The captured packets are saved to a rotating set of files holding at most 50 MB of data. The capture files can be downloaded by clicking the "download capture" button in the control panel of the connection.
 Alternatively, captures can be configured to be live-viewable by WireShark. In this case, the Editor will give advice how to set it up in its right-click menu.
 
 Capturing can be set up to filter packets to capture. Filter expressions are described in the [pcap man page](http://www.tcpdump.org/manpages/pcap-filter.7.html)
@@ -19,5 +19,4 @@ ToMaTo generates capture files in the [pcap format](http://en.wikipedia.org/wiki
 The capture files created by ToMaTo can be used by a lot different programs:
 
 * [Wireshark](http://www.wireshark.org) - a graphical pcap explorer an analysis tool
-* [Cloudshark](http://www.cloudshark.org) - a web-based pcp explorer with a similar UI to Wireshark
 * [tcpreplay](http://tcpreplay.synfin.net/) - a Linux tool to replay pcap files
