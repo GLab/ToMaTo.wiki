@@ -1,6 +1,6 @@
  
 # Device Types
-ToMaTo supports different types of devices that can be mixed in a single topology.
+ToMaTo supports different types of devices that can be mixed in a single topology. Some types are realized by multiple possible technologies, which can be selected in the respective element's configuration window.
 
 ## [[images/openvz32.png]] Container-Based Device
 
