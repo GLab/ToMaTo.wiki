@@ -2,9 +2,9 @@
 # Device Types
 ToMaTo supports different types of devices that can be mixed in a single topology.
 
-## [[images/openvz32.png]] OpenVZ Device
+## [[images/openvz32.png]] Container-Based Device
 
-OpenVZ devices are light-weight virtual machines that translate kernel calls to kernel calls of the host kernel. OpenVZ offers complete usermode access to the virtual machines and a limited kernel-mode access. The kernel mode access allows to:
+Container-based devices are light-weight virtual machines that translate kernel calls to kernel calls of the host kernel. Container-based virtualization technologies offer complete usermode access to the virtual machines and a limited kernel-mode access. The kernel mode access allows to:
 
   * Manage networking hardware
   * Use raw sockets
@@ -17,7 +17,7 @@ OpenVZ devices are light-weight virtual machines that translate kernel calls to 
   * No graphical hardware, and thus no desktop environment possible
 
 ### Console
-The console access is realized as a shell inside the virtual machine. The access is comparable to an ssh session. Multiple concurrent windows will show the same console but when all windows showing the console are closed the console will be terminated and the next window will show a new clean console. This has several implications:
+The console access is realized as a shell inside the virtual machine. The access is comparable to an ssh session. Multiple concurrent windows will show the same console but when all windows showing the console are closed, the console will be terminated and the next window will show a new clean console. This has several implications:
 * The console does not require any login. This does not mean that the system is insecure, the ssh server will prompt for a login as normal.
 * The console is text-based, so no graphical programs can be executed.
 * The meaning of pressed keys depends on the keyboard layout of the real keyboard of the user.
@@ -25,10 +25,15 @@ The console access is realized as a shell inside the virtual machine. The access
 ### Images
 The root file-system is stored in a folder on the host machine. The file-system can be download and uploaded as a tar archive compressed with gzip (.tgz or .tar.gz). When extracting or creating such an image keep in mind that file ownership can only be set properly if the user has root permissions and all the users and groups in the image exist. When this is not done properly the resulting compressed archive will not be bootable.
 
+### Technologies
+ToMaTo supports the following technologies for container-based virtualization:
+* LXC (preferred) (not available yet)
+* OpenVZ
 
-## [[images/kvm32.png]] KVM Device
 
-KVM devices are heavy-weight virtual machines that emulate a whole computer with generic hardware. Most things that are possible on physical computers is also possible on KVM. Most operating systems run on KVM. 
+## [[images/kvm32.png]] Full Virtualization Device
+
+Full virtualization devices are heavy-weight virtual machines that emulate a whole computer with generic hardware. Most things that are possible on physical computers is also possible on fully virtualized devices. Most operating systems can be run on KVM. 
 
 ### Limitations
   * Virtualization solutions might not work. Since the virtual machine itself is virtualized it does not expose the AMD-V/VT-x processor features to the guest operating system.
@@ -55,6 +60,12 @@ The console access is realized as vnc connection to the graphics output. The con
 
 ### Images
 The hard-disk images are stored in the qcow2 format. When they are downloaded they can be run in Qemu. Disk images in the qcow2 format can be uploaded and run. For operating systems that have problems with hardware changes qemu should be configured to emulate the same hardware as in the testbed.
+
+### Technologies
+ToMaTo supports the following technologies for full virtualization:
+* KVM (preferred) (in stable, but not deployed)
+* KVMQM
+
 
 
 ## [[images/repy32.png]] Programmable Device (Repy)
@@ -88,8 +99,8 @@ This list of criteria can help with the choice:
 * Do you need to run hardware virtualization inside the device? => Use a physical system
 * Do you want to test your own low-level protocol? => Use Programmable Devices
 * Do you want to apply simple modifications to packets? => Use Programmable Device
-* Do you need an operating system other than Linux? => Use KVM
-* Do you need to access the hardware? => Use KVM
-* Do you need to modify the kernel or load modules? => Use KVM
-* Do you need to setup routing tables, ipables or mount filesystems => Use KVM
-* Otherwise => Use OpenVZ
+* Do you need an operating system other than Linux? => Use full virtualization
+* Do you need to access the hardware? => Use full virtualization
+* Do you need to modify the kernel or load modules? => Use full virtualization
+* Do you need to setup routing tables, ipables or mount filesystems => Use full virtualization
+* Otherwise => Use container-based virtualization
