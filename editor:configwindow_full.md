@@ -1,4 +1,4 @@
-# KVM Configuration Window
+# Full-Virtualization Configuration Window
 
 ## Introduction
 Here you can set specific parameters for your KVM device.
