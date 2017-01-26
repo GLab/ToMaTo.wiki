@@ -1,6 +1,6 @@
 # Editor Settings
 
-Editor settings consist of topology-specific settings, and user settings. Topology-specific settings are stored in the topology, meaning that they apply to all users of a topology, while user settings are stored for the current user account, independent of the topology.
+Editor settings consist of topology-specific settings, and user settings. Topology-specific settings are stored in the topology, meaning that they apply to all users of a topology, while user settings are stored for the current user account, independent of the topology. Whether an option is topology-specific or user-specific can be determined by its position in the topology's _options_ tab.
 
 ## Safe mode
 The safe mode is enabled per default on new topologies. It prevents accidental data loss when users click the topology destroy or stop buttons in the menu by asking for a confirmation.
