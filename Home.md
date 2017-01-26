@@ -47,6 +47,12 @@ The administrator manual covers topics of major interest for ToMaTo administrato
 * [[External network management|ExternalNetworkManagement]]
 
 
+### For Backend Administrators
+* [[Backend overview|BackendOverview]]
+* [[Backend installation|BackendInstallation]]
+* [[Webfrontend]]
+ * [[Web resources|WebResources]]
+
 ## Developer Manual
 The developer manual covers topics of major interest for ToMaTo developers.
 
