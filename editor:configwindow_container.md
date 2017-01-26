@@ -1,4 +1,4 @@
-# OpenVZ Configuration Window
+# Container-Based Element Configuration Window
 
 ## Introduction
 Here you can set specific parameters for your OpenVZ device.
