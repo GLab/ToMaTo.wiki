@@ -91,7 +91,7 @@ The Repy scripts of the device can be uploaded and downloaded as images. A quick
 
 
 ## Choice of device type
-On the first look KVM seems to be the better choice as it allows more operating systems and does not limit operating system functionality. OpenVZ though, is a very light-weight solution that gives quick access to linux machines and is mucch easier to handle than KVM. (E.g. OpenVZ allows users to configure that root password or the IP addresses of the interfaces.). Additionally, KVM consumes a lot of resources on the testbed, so it should be avoided if it is not necessary.
+On the first look, full virtualization seems to be the better choice as it allows more operating systems and does not limit operating system functionality. Container-based virtualization though, is a very light-weight solution that gives quick access to Linux machines and is much easier to handle than full virtualization. (E.g. Container-based virtualization allows users to configure that root password or the IP addresses of the interfaces.). Additionally, Full virtualization consumes a lot of resources on the testbed, so it should be avoided if it is not necessary.
 
 This list of criteria can help with the choice:
 
